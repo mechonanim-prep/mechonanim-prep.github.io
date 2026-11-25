@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="תרגול למבחן המחוננים שלב א׳ לכיתה ב׳: שפה, חשבון וצורות">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>מתכוננים למחוננים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<style>
+/* Layout: squared school notebook (מחברת משבצות) — one centered column, big tappable cards, red margin line on the right */
+:root{
+  --paper:#F6F8FD; --grid:#DFE6F4; --margin:#F2A9A0;
+  --ink:#1D2846; --muted:#5A6684; --line:#D3DBEC; --card:#FFFFFF;
+  --blue:#2F5BD3; --blue-d:#1F43A6; --sun:#FFC73A; --sun-d:#D99A00;
+  --leaf:#1E9C66; --coral:#DE4F42;
+  --ok-bg:#E2F5EB; --bad-bg:#FCE7E4; --hl:#FFF3C9;
+  --c1:#3E6BE0; --c2:#F2892A; --c3:#22A57A; --c4:#C04FC9;
+  --display:'Secular One','Rubik',Arial,sans-serif;
+  --body:'Rubik','Arial Hebrew',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111728; --grid:#1B2440; --margin:#5A2C33;
+  --ink:#E7ECF8; --muted:#9BA7C5; --line:#2A3555; --card:#19213A;
+  --blue:#7C9EFF; --blue-d:#4D6FD6; --sun:#FFD25A; --sun-d:#B98A10;
+  --leaf:#4BD39A; --coral:#FF7B6D;
+  --ok-bg:#15372A; --bad-bg:#3E1E1C; --hl:#3A3318;
+  --c1:#6E94FF; --c2:#FFA453; --c3:#3FD0A1; --c4:#E07BEA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111728; --grid:#1B2440; --margin:#5A2C33;
+  --ink:#E7ECF8; --muted:#9BA7C5; --line:#2A3555; --card:#19213A;
+  --blue:#7C9EFF; --blue-d:#4D6FD6; --sun:#FFD25A; --sun-d:#B98A10;
+  --leaf:#4BD39A; --coral:#FF7B6D;
+  --ok-bg:#15372A; --bad-bg:#3E1E1C; --hl:#3A3318;
+  --c1:#6E94FF; --c2:#FFA453; --c3:#3FD0A1; --c4:#E07BEA; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background-color:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;background-attachment:fixed}
+#app{min-height:100vh;position:relative}
+#app::before{content:"";position:fixed;top:0;bottom:0;right:44px;width:2px;background:var(--margin);opacity:.7;pointer-events:none}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 70px;position:relative}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,40px)} h2{font-size:clamp(23px,4.5vw,30px)} h3{font-size:20px}
+p{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:6px 14px}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:0}
+.brand svg{width:40px;height:40px}
+.brand span{font-family:var(--display);font-size:21px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.nav button{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px}
+.nav button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.starpill{display:inline-flex;align-items:center;gap:5px;background:var(--hl);border:1.5px solid var(--sun);border-radius:999px;padding:4px 12px;font-weight:700;font-variant-numeric:tabular-nums}
+.starpill svg{width:18px;height:18px}
+
+/* generic */
+.stack{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:12px 24px;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 4px 0 var(--blue-d);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+.btn.sun{background:var(--sun);color:#2a2100;box-shadow:0 4px 0 var(--sun-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* home */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.hero .owl{width:110px;height:110px}
+.hero .lead{min-width:0}
+.namebox{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.namebox input{font:inherit;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-width:0;flex:1 1 160px;max-width:240px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{text-align:right;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-3px);border-color:var(--blue)}
+.tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.tile .ic svg{width:34px;height:34px}
+.tile h3{font-size:22px}
+.tile p{color:var(--muted);font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* setup */
+.choice{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.choice button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.choice button b{font-family:var(--display);font-weight:400;font-size:21px}
+.choice button span{font-size:13px;color:var(--muted)}
+.choice button.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.label{font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:8px;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:12px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:var(--card)}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+select{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{background:var(--hl);border:1.5px solid var(--sun);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:500}
+.qhead .count{color:var(--muted);font-variant-numeric:tabular-nums}
+.qhead .end{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.timer{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:2px 12px}
+.timer.low{color:var(--coral);border-color:var(--coral)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px;position:relative}
+.instr{color:var(--muted);font-size:15px}
+.qtext{font-size:22px;font-weight:500;line-height:1.5}
+.qtext b{font-weight:700}
+.an{display:inline-block;background:var(--hl);border-radius:10px;padding:0 10px;margin:2px 0}
+.passage{background:var(--paper);border-right:4px solid var(--blue);border-radius:10px;padding:14px 16px;font-size:18px;line-height:1.8}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;font-size:19px;min-height:62px;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .let{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--line);font-weight:700;font-size:16px}
+.opt .ot{min-width:0}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card))}
+.opt.sel .let{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt.right{border-color:var(--leaf);background:var(--ok-bg)}
+.opt.right .let{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.opt.wrong{border-color:var(--coral);background:var(--bad-bg)}
+.opt.wrong .let{background:var(--coral);color:#fff;border-color:var(--coral)}
+.opt:disabled{cursor:default}
+.opts.vis{grid-template-columns:repeat(4,1fr)}
+.opts.vis .opt{flex-direction:column;justify-content:center;padding:10px 6px}
+.sv{width:80px;height:80px;display:block}
+.fb{border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;border:2px solid}
+.fb.ok{background:var(--ok-bg);border-color:var(--leaf)}
+.fb.bad{background:var(--bad-bg);border-color:var(--coral)}
+.fb b{font-family:var(--display);font-weight:400;font-size:22px}
+.navrow{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-variant-numeric:tabular-nums}
+.dots button.ans{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dots button.cur{outline:3px solid var(--sun);outline-offset:1px}
+.warn{background:var(--hl);border:2px solid var(--sun);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+
+/* figures */
+.seq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.sbox{min-width:64px;height:64px;padding:0 10px;border:2px solid var(--line);border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-size:28px;background:var(--paper);font-variant-numeric:tabular-nums}
+.sbox.fig{height:auto;padding:4px}
+.sbox.q{border-style:dashed;border-color:var(--blue);color:var(--blue)}
+.sarr{color:var(--muted);font-size:20px}
+.eq{font-family:var(--display);font-size:32px;text-align:center;letter-spacing:.04em}
+.qm{display:inline-block;min-width:46px;border:2px dashed var(--blue);border-radius:10px;color:var(--blue);padding:0 8px}
+.matrix{display:grid;grid-template-columns:repeat(3,auto);gap:8px;justify-content:center}
+.matrix > div{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:4px;display:grid;place-items:center;width:92px;height:92px}
+.matrix > div.q{border-style:dashed;border-color:var(--blue);color:var(--blue);font-family:var(--display);font-size:36px}
+
+/* results / progress */
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.big{font-family:var(--display);font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.stars3{display:flex;gap:4px}.stars3 svg{width:40px;height:40px}
+.tbars{display:flex;flex-direction:column;gap:12px}
+.tbar{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center}
+.tbar .track{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.tbar .track i{display:block;height:100%;border-radius:99px}
+.tbar .pct{font-variant-numeric:tabular-nums;font-weight:700;text-align:left}
+.tag{font-size:12px;border-radius:99px;padding:1px 8px;margin-inline-start:6px;font-weight:500}
+.tag.weak{background:var(--bad-bg);color:var(--coral)}
+.tag.good{background:var(--ok-bg);color:var(--leaf)}
+details.rev{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+details.rev summary{cursor:pointer;font-weight:500}
+details.rev .in{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist td,.hist th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.hist th{color:var(--muted);font-weight:500}
+.hist td.n{font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+
+/* tips */
+.tips{display:flex;flex-direction:column;gap:16px}
+.tips .card{display:flex;flex-direction:column;gap:10px}
+.tips ul,.tips ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
+.tips p,.tips li{max-width:68ch}
+.plan{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.plan div{background:var(--paper);border-radius:12px;padding:12px;border:1.5px solid var(--line)}
+.note{background:var(--hl);border:1.5px solid var(--sun);border-radius:14px;padding:12px 14px;font-size:15px}
+a{color:var(--blue)}
+
+/* star burst */
+.burst{position:fixed;pointer-events:none;z-index:50;width:26px;height:26px;animation:fly .9s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.burst{display:none}.tile,.btn,.bar i{transition:none}}
+
+@media (max-width:700px){
+  .tiles{grid-template-columns:1fr}
+  .choice{grid-template-columns:1fr 1fr}
+  .opts.vis{grid-template-columns:1fr 1fr}
+  .tbar{grid-template-columns:110px 1fr 48px}
+  .plan{grid-template-columns:1fr}
+  #app::before{right:10px}
+}
+@media (max-width:480px){
+  .opts{grid-template-columns:1fr}
+  .opts.vis{grid-template-columns:1fr 1fr}
+  .hero{grid-template-columns:1fr;justify-items:start}
+  .hero .owl{width:80px;height:80px}
+  .mini{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat b{font-size:24px}
+  .matrix > div{width:80px;height:80px}
+  .sv{width:68px;height:68px}
+  .sbox{min-width:54px;height:54px;font-size:24px}
+  .qtext{font-size:20px}
+  .qcard{padding:16px}
+}
+</style>
+
+<div id="app" dir="rtl" lang="he">
+  <div class="wrap">
+    <header class="top">
+      <button class="brand" onclick="go('home')" aria-label="לדף הבית"><span id="brandOwl"></span><span>מתכוננים למחוננים</span></button>
+      <nav class="nav" id="nav">
+        <button data-v="home" onclick="go('home')">בית</button>
+        <button data-v="practice" onclick="go('practice')">תרגול</button>
+        <button data-v="exam" onclick="go('exam')">מבחן לדוגמה</button>
+        <button data-v="progress" onclick="go('progress')">ההתקדמות שלי</button>
+        <button data-v="tips" onclick="go('tips')">פינת המורה</button>
+      </nav>
+      <span class="starpill" id="starpill"></span>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const V=document.getElementById('view');
+const rnd=n=>Math.floor(Math.random()*n);
+const rint=(a,b)=>a+rnd(b-a+1);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LET=['א','ב','ג','ד'];
+const PRAISE=['כל הכבוד!','מעולה!','יפה מאוד!','בדיוק!','אלוף!','תשובה נכונה!'];
+document.documentElement.setAttribute('dir','rtl');document.documentElement.setAttribute('lang','he');
+
+/* ---------- storage (per device) ---------- */
+const LS='gifted-b-prep-v1';
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
+let store=Object.assign({name:'',sessions:[],types:{},stars:0,seen:{}},load());
+function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+
+/* ---------- art ---------- */
+function starSvg(fill='var(--sun)'){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1 6.1 20.3l1.3-6.5L2.5 9.3l6.6-.8z" fill="${fill}" stroke="var(--sun-d)" stroke-width="1.2" stroke-linejoin="round"/></svg>`}
+function owlSvg(cls='owl'){return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true">
+<polygon points="26,30 40,14 48,34" fill="var(--blue)"/><polygon points="94,30 80,14 72,34" fill="var(--blue)"/>
+<ellipse cx="60" cy="68" rx="40" ry="44" fill="var(--blue)"/>
+<ellipse cx="60" cy="82" rx="24" ry="26" fill="var(--card)"/>
+<path d="M50 78q4 4 8 0M62 86q4 4 8 0M50 92q4 4 8 0" stroke="var(--line)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="44" cy="50" r="15" fill="var(--card)"/><circle cx="76" cy="50" r="15" fill="var(--card)"/>
+<circle cx="46" cy="51" r="7" fill="var(--ink)"/><circle cx="74" cy="51" r="7" fill="var(--ink)"/>
+<circle cx="48" cy="48.5" r="2.2" fill="var(--card)"/><circle cx="76" cy="48.5" r="2.2" fill="var(--card)"/>
+<polygon points="54,60 66,60 60,70" fill="var(--sun)"/>
+<rect x="18" y="20" width="84" height="7" rx="2" fill="var(--ink)" transform="rotate(-6 60 23)"/>
+<rect x="44" y="10" width="32" height="14" rx="3" fill="var(--ink)" transform="rotate(-6 60 17)"/>
+<path d="M92 19 q6 10 2 20" stroke="var(--sun)" stroke-width="3" fill="none"/>
+<path d="M44 110l-6 6M50 111v6M70 111v6M76 110l6 6" stroke="var(--sun-d)" stroke-width="3" stroke-linecap="round"/>
+</svg>`}
+function icon(name){
+  const p={
+    pencil:'<path d="M5 25l3-9L22 2l6 6-14 14z" fill="var(--sun)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M8 16l6 6" stroke="var(--ink)" stroke-width="2"/>',
+    clock:'<circle cx="16" cy="16" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><path d="M16 9v7l5 3" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
+    chart:'<rect x="5" y="16" width="5" height="10" rx="1" fill="var(--c3)"/><rect x="13.5" y="10" width="5" height="16" rx="1" fill="var(--c1)"/><rect x="22" y="5" width="5" height="21" rx="1" fill="var(--c2)"/>'
+  }[name];
+  return `<svg viewBox="0 0 32 32" aria-hidden="true">${p}</svg>`;
+}
+
+/* ---------- taxonomy ---------- */
+const AREAS={lang:{n:'שפה',sub:'חשיבה מילולית'},math:{n:'חשבון',sub:'חשיבה כמותית'},shape:{n:'צורות',sub:'חשיבה חזותית'}};
+const TYPES={
+  analog:{n:'אנלוגיות',a:'lang',i:'הקשר בין שתי המילים הראשונות זהה לקשר בין המילה השלישית לתשובה.'},
+  odd:{n:'מילה יוצאת דופן',a:'lang',i:'שלוש מילים שייכות לאותה קבוצה. מצאו את המילה שלא שייכת.'},
+  vocab:{n:'משמעות מילים',a:'lang',i:'בחרו את התשובה המתאימה ביותר.'},
+  compl:{n:'השלמת משפטים',a:'lang',i:'בחרו את המילה שמשלימה את המשפט בצורה הכי הגיונית.'},
+  logic:{n:'היגיון מילולי',a:'lang',i:'קראו בעיון וחשבו לאט.'},
+  read:{n:'הבנת הנקרא',a:'lang',i:'קראו את הקטע וענו על השאלה. מותר לחזור לקטע.'},
+  word:{n:'בעיות מילוליות',a:'math',i:'קראו את הבעיה עד הסוף. מה שואלים?'},
+  seq:{n:'סדרות מספרים',a:'math',i:'קוראים מימין לשמאל. מצאו את החוקיות.'},
+  num:{n:'חשיבה מספרית',a:'math',i:'חשבו ובחרו את התשובה הנכונה.'},
+  mat:{n:'מטריצות צורות',a:'shape',i:'מצאו את החוקיות בשורות ובטורים, ובחרו מה חסר.'},
+  srs:{n:'סדרות צורות',a:'shape',i:'קוראים מימין לשמאל. מה מגיע במקום סימן השאלה?'},
+  oddv:{n:'צורה יוצאת דופן',a:'shape',i:'שלוש תמונות דומות בחוק אחד. איזו שונה?'}
+};
+const TYPE_ORDER=Object.keys(TYPES);
+
+/* ---------- language bank ---------- */
+const PASS={
+ P1:'בבוקר יום שישי קמה מאיה מוקדם. היא הסתכלה מהחלון וראתה שהכביש רטוב ושמהעצים עדיין מטפטפות טיפות. מאיה לבשה מגפיים ומעיל, ולקחה איתה את המטרייה הצהובה של סבתא. בדרך לגן השעשועים פגשה את חברתה עדי, שעמדה מתחת לגג של תחנת האוטובוס. "שכחתי מטרייה בבית", אמרה עדי בעצב. מאיה חייכה, פתחה את המטרייה הגדולה, והשתיים המשיכו ללכת יחד.',
+ P2:'הנמלים חיות בקבוצות גדולות שנקראות מושבות. בכל מושבה יש מלכה אחת, ותפקידה להטיל ביצים. הנמלים העובדות אוספות מזון, שומרות על הקן ומטפלות בנמלים הצעירות. נמלה קטנה יכולה לסחוב משא כבד פי עשרה ממשקל גופה. בחורף רוב הנמלים נשארות בתוך הקן ואוכלות מהמזון שאספו בקיץ.',
+ P3:'יונתן רצה לבנות מגדל גבוה מקוביות. הוא שם קובייה על קובייה, אבל כשהגיע לקובייה השמינית המגדל נפל. יונתן לא ויתר. הפעם הוא שם למטה את הקוביות הגדולות, ולמעלה את הקטנות. המגדל החדש היה גבוה יותר מהקודם, והוא לא נפל.'
+};
+const A=(x,y,z)=>`<span class="an"><b>${x}</b> : <b>${y}</b></span> &nbsp;כמו&nbsp; <span class="an"><b>${z}</b> : <b>?</b></span>`;
+const ODDQ='איזו מילה לא מתאימה לשאר?';
+const LANG=[
+ ['analog',A('ציפור','קן','דבורה'),['כוורת','פרח','דבש','מערה'],0,'ציפור גרה בקן, ודבורה גרה בכוורת. הקשר הוא "איפה גרים".'],
+ ['analog',A('רופא','בית חולים','מורה'),['בית ספר','ספר','תלמיד','לוח'],0,'רופא עובד בבית חולים, ומורה עובד בבית ספר. הקשר הוא "איפה עובדים".'],
+ ['analog',A('יד','כפפה','רגל'),['כובע','גרב','צעיף','שעון'],1,'כפפה מכסה את היד, וגרב מכסה את הרגל.'],
+ ['analog',A('חם','קר','גבוה'),['ארוך','נמוך','רחב','חזק'],1,'"קר" הוא ההפך של "חם", ו"נמוך" הוא ההפך של "גבוה".'],
+ ['analog',A('עט','לכתוב','מספריים'),['לגזור','לצבוע','לקרוא','לחבר'],0,'בעט משתמשים כדי לכתוב, ובמספריים משתמשים כדי לגזור.'],
+ ['analog',A('פרה','חלב','תרנגולת'),['נוצה','ביצה','אפרוח','לול'],1,'מהפרה מקבלים חלב, ומהתרנגולת מקבלים ביצה. אפרוח הוא הגור של התרנגולת, וזה קשר אחר.'],
+ ['analog',A('ספר','דף','עץ'),['יער','עלה','גינה','ירוק'],1,'דף הוא חלק מספר, ועלה הוא חלק מעץ. יער הוא הרבה עצים, ולא חלק מעץ.'],
+ ['analog',A('שעון','זמן','מדחום'),['חום','מים','רופא','חולה'],0,'שעון מודד זמן, ומדחום מודד חום.'],
+ ['analog',A('כלב','נובח','חתול'),['מיילל','מצייץ','גועה','שואג'],0,'כלב נובח וחתול מיילל. הקשר הוא "איזה קול עושה החיה".'],
+ ['analog',A('התחלה','סוף','ראשון'),['אמצע','אחרון','שני','מהיר'],1,'"סוף" הוא ההפך של "התחלה", ו"אחרון" הוא ההפך של "ראשון".'],
+ ['analog',A('גור','אריה','עגל'),['פרה','סוס','כבש','חזיר'],0,'גור הוא אריה קטן, ועגל הוא פרה קטנה.'],
+ ['analog',A('חורף','מעיל','קיץ'),['מגפיים','כובע שמש','צעיף','כפפות'],1,'בחורף לובשים מעיל, ובקיץ חובשים כובע שמש. כל שאר התשובות מתאימות לחורף.'],
+ ['analog',A('טיפה','ים','גרגר חול'),['מדבר','אבן','דלי','חוף ים'],0,'הרבה מאוד טיפות יוצרות ים, והרבה מאוד גרגרי חול יוצרים מדבר. דלי הוא רק קצת חול.'],
+ ['analog',A('צייר','מכחול','נגר'),['פטיש','עץ','שולחן','צבע'],0,'צייר עובד עם מכחול, ונגר עובד עם פטיש. הקשר הוא "הכלי של בעל המקצוע". עץ הוא החומר, לא הכלי.'],
+ ['odd',ODDQ,['תפוח','בננה','גזר','אגס'],2,'תפוח, בננה ואגס הם פירות. גזר הוא ירק.'],
+ ['odd',ODDQ,['אדום','כחול','עגול','צהוב'],2,'אדום, כחול וצהוב הם צבעים. עגול הוא צורה.'],
+ ['odd',ODDQ,['נשר','יונה','עטלף','דרור'],2,'נשר, יונה ודרור הם ציפורים. העטלף עף, אבל הוא לא ציפור. זאת שאלה מכשילה!'],
+ ['odd',ODDQ,['משולש','ריבוע','עיגול','קובייה'],3,'משולש, ריבוע ועיגול הם צורות שטוחות. קובייה היא גוף שאפשר להחזיק ביד.'],
+ ['odd',ODDQ,['שמח','עליז','מאושר','עצוב'],3,'שמח, עליז ומאושר אומרים כמעט אותו דבר. עצוב הוא ההפך.'],
+ ['odd',ODDQ,['מכונית','אוטובוס','משאית','סירה'],3,'מכונית, אוטובוס ומשאית נוסעים על הכביש. סירה שטה במים.'],
+ ['odd',ODDQ,['יום ראשון','יום שלישי','ינואר','יום שישי'],2,'יום ראשון, יום שלישי ויום שישי הם ימים בשבוע. ינואר הוא חודש.'],
+ ['odd',ODDQ,['כפית','מזלג','סכין','צלחת'],3,'כפית, מזלג וסכין הם סכו"ם שמחזיקים ביד. צלחת היא כלי שמניחים עליו אוכל.'],
+ ['odd',ODDQ,['אחת','שלוש','חמש','שש'],3,'אחת, שלוש וחמש הם מספרים אי־זוגיים. שש הוא מספר זוגי.'],
+ ['odd',ODDQ,['גיטרה','תוף','פסנתר','רמקול'],3,'גיטרה, תוף ופסנתר הם כלי נגינה שמנגנים בהם. רמקול רק משמיע צליל שכבר הוקלט.'],
+ ['vocab','איזו מילה אומרת כמעט אותו דבר כמו <b>"מהיר"</b>?',['איטי','זריז','גבוה','חכם'],1,'"זריז" פירושו מהיר. "איטי" הוא ההפך.'],
+ ['vocab','מה ההפך של <b>"רטוב"</b>?',['קר','יבש','נקי','חם'],1,'ההפך של רטוב הוא יבש.'],
+ ['vocab','איזו מילה אומרת כמעט אותו דבר כמו <b>"פחד"</b>?',['אומץ','חשש','שמחה','כעס'],1,'"חשש" הוא פחד קטן. "אומץ" הוא ההפך של פחד.'],
+ ['vocab','מה ההפך של <b>"רחוק"</b>?',['קרוב','ארוך','גדול','קצר'],0,'ההפך של רחוק הוא קרוב. "ארוך" ו"קצר" הם זוג הפכים אחר.'],
+ ['vocab','מה פירוש הביטוי <b>"רעיון מבריק"</b>?',['רעיון שנוצץ כמו מתכת','רעיון חכם ומוצלח','רעיון ישן','רעיון מצחיק'],1,'"מבריק" כאן לא אומר שהרעיון נוצץ באמת. הכוונה היא לרעיון חכם במיוחד.'],
+ ['vocab','מה ההפך של <b>"לזכור"</b>?',['לשכוח','לחשוב','לדעת','ללמוד'],0,'ההפך של לזכור הוא לשכוח.'],
+ ['vocab','מה פירוש המילה <b>"עייף"</b>?',['רוצה לישון','רוצה לאכול','רוצה לשחק','רוצה לשתות'],0,'מי שעייף רוצה לנוח או לישון.'],
+ ['vocab','מה פירוש הביטוי <b>"הלב שלו נשבר"</b>?',['הוא חולה בלב','הוא עצוב מאוד','הוא נפל','הוא רץ מהר'],1,'זה ביטוי. הלב לא באמת נשבר. הכוונה היא שהוא עצוב מאוד.'],
+ ['compl','דנה הייתה צמאה מאוד, ולכן היא ___ כוס מים.',['שתתה','אכלה','שברה','ציירה'],0,'מי שצמא שותה. "שתתה" משלימה את המשפט בצורה הגיונית.'],
+ ['compl','היה קר מאוד בחוץ, ___ יוסי יצא בלי מעיל.',['ולכן','למרות זאת','כי','כדי ש'],1,'קר בחוץ, ובכל זאת יוסי לא לקח מעיל. זה דבר מפתיע, ולכן אומרים "למרות זאת".'],
+ ['compl','השמש שקעה, והשמיים נעשו ___.',['בהירים','חשוכים','חמים','רטובים'],1,'כשהשמש שוקעת מחשיך.'],
+ ['compl','נועם התאמן בכל יום, ___ הוא ניצח בתחרות.',['אבל','ולכן','למרות ש','אולי'],1,'האימונים הם הסיבה לניצחון, ולכן "ולכן".'],
+ ['compl','הספר היה כל כך מעניין, ש___.',['נרדמתי באמצע','לא הצלחתי להפסיק לקרוא','זרקתי אותו','לא פתחתי אותו'],1,'כשספר מעניין מאוד, קשה להפסיק לקרוא בו.'],
+ ['compl','אמא אמרה לי: "קח מטרייה", כי ___.',['השמש זורחת','עומד לרדת גשם','חם מאוד','היום יום שישי'],1,'לוקחים מטרייה כשעומד לרדת גשם.'],
+ ['compl','אחרי שסיים את שיעורי הבית, ___ אורי לשחק בחוץ.',['יצא','ישן','כתב','למד'],0,'"יצא לשחק בחוץ" הוא הצירוף ההגיוני.'],
+ ['compl','הכלב ___ בזנב כשראה את בעליו חוזר הביתה.',['כשכש','נבח','אכל','ישן'],0,'כלב מכשכש בזנב כשהוא שמח.'],
+ ['logic','רוני גבוה מטל. טל גבוה מגיל. מי הכי נמוך?',['רוני','טל','גיל','אי אפשר לדעת'],2,'רוני גבוה מטל, וטל גבוה מגיל. לכן גיל הכי נמוך. כדאי לסדר אותם בשורה: רוני, טל, גיל.',{keep:1}],
+ ['logic','כל הכלבים נובחים. רקס הוא כלב. מה נכון בוודאות?',['רקס נובח','רקס הוא חתול','רקס לא נובח','כל מי שנובח הוא רקס'],0,'אם כל הכלבים נובחים, ורקס הוא כלב, אז רקס נובח.'],
+ ['logic','מיכל הגיעה לפני נועה. נועה הגיעה לפני שירה. מי הגיעה ראשונה?',['מיכל','נועה','שירה','אי אפשר לדעת'],0,'הסדר הוא מיכל, נועה, שירה. מיכל הגיעה ראשונה.',{keep:1}],
+ ['logic','היום יום שלישי. איזה יום יהיה מחרתיים?',['יום רביעי','יום חמישי','יום שני','יום שישי'],1,'מחר יום רביעי, ומחרתיים (עוד יומיים) יום חמישי.'],
+ ['logic','אתמול היה יום ראשון. איזה יום יהיה מחר?',['יום שני','יום שלישי','יום רביעי','שבת'],1,'אם אתמול היה ראשון, היום שני, ומחר שלישי.'],
+ ['logic','לאבא של דן יש שלושה ילדים: רון, גל, ועוד ילד אחד. מה שם הילד השלישי?',['דן','עוז','תום','אי אפשר לדעת'],0,'זאת חידה! דן הוא בעצמו הילד של אבא של דן, ולכן הילד השלישי הוא דן.',{keep:1}],
+ ['logic','בשורה עומדים 5 ילדים. דני הוא השלישי מימין. במקום כמה הוא עומד משמאל?',['ראשון','שני','שלישי','רביעי'],2,'בשורה של 5, המקום השלישי הוא בדיוק האמצע. מכל צד הוא שלישי.',{keep:1}],
+ ['logic','לכל הילדים בכיתה יש ילקוט. לשירה אין ילקוט. מה נכון?',['שירה לא בכיתה הזאת','שירה שכחה את הילקוט','לשירה יש שני ילקוטים','שירה היא המורה'],0,'אם לכל ילדי הכיתה יש ילקוט, ולשירה אין, אז היא לא מהכיתה הזאת.'],
+ ['read','למה הכביש היה רטוב?',['מישהו שטף אותו','ירד גשם','נשפכו עליו מים מהחלון','הייתה שם שלולית מהקיץ'],1,'העצים מטפטפים, ומאיה לקחה מגפיים ומטרייה. מכאן מבינים שירד גשם.',{p:'P1'}],
+ ['read','של מי הייתה המטרייה?',['של מאיה','של עדי','של סבתא','של אמא'],2,'בקטע כתוב: "המטרייה הצהובה של סבתא".',{p:'P1'}],
+ ['read','איזו מילה מתארת הכי טוב את מאיה?',['עצלנית','נדיבה','פחדנית','כועסת'],1,'מאיה שיתפה את עדי במטרייה שלה. מי שמשתף אחרים הוא נדיב.',{p:'P1'}],
+ ['read','למה עדי עמדה מתחת לגג של התחנה?',['היא חיכתה לאוטובוס','כדי לא להירטב','כי היה חם','כי קבעה שם עם מאיה'],1,'לעדי לא הייתה מטרייה, ולכן היא עמדה מתחת לגג כדי לא להירטב.',{p:'P1'}],
+ ['read','מה התפקיד של המלכה במושבה?',['לאסוף מזון','להטיל ביצים','לשמור על הקן','לסחוב משאות'],1,'בקטע כתוב שתפקיד המלכה הוא להטיל ביצים.',{p:'P2'}],
+ ['read','מתי הנמלים אוספות את המזון שהן אוכלות בחורף?',['בחורף','בקיץ','בלילה','באביב'],1,'בקטע כתוב שבחורף הנמלים אוכלות "מהמזון שאספו בקיץ".',{p:'P2'}],
+ ['read','מה פירוש המילה "מושבה" בקטע?',['קן של ציפורים','קבוצה גדולה של נמלים','סוג של מזון','מלכת הנמלים'],1,'בתחילת הקטע כתוב שהנמלים חיות בקבוצות גדולות שנקראות מושבות.',{p:'P2'}],
+ ['read','מה אפשר ללמוד מהקטע על הכוח של הנמלה?',['היא חלשה מאוד','היא יכולה לסחוב משא כבד בהרבה ממשקל גופה','היא סוחבת רק עלים','היא חזקה רק בחורף'],1,'בקטע כתוב שנמלה סוחבת משא כבד פי עשרה ממשקל גופה.',{p:'P2'}],
+ ['read','מה עשה יונתן אחרי שהמגדל נפל?',['הפסיק לשחק','בנה מגדל חדש בדרך אחרת','קרא לאמא','בנה מגדל נמוך יותר'],1,'יונתן לא ויתר. הוא בנה שוב, והפעם שם את הקוביות הגדולות למטה.',{p:'P3'}],
+ ['read','למה, כנראה, המגדל השני לא נפל?',['כי היו בו פחות קוביות','כי הקוביות הגדולות היו למטה','כי יונתן החזיק אותו','כי הקוביות היו חדשות'],1,'זה ההבדל היחיד בין שני המגדלים: הקוביות הגדולות היו למטה. המגדל השני היה דווקא גבוה יותר, כלומר לא היו בו פחות קוביות.',{p:'P3'}],
+ ['read','איזה משפט מתאים לסיפור?',['מי שמוותר מצליח','אם לא הצלחת, נסה שוב בדרך אחרת','מגדלים תמיד נופלים','קוביות קטנות הן הכי טובות'],1,'יונתן לא ויתר, ניסה דרך אחרת והצליח.',{p:'P3'}]
+];
+LANG.forEach((it,i)=>{it[5]=Object.assign({},it[5]||{},{id:'L'+i})});
+
+/* ---------- math bank (correct answer listed first; options are shuffled) ---------- */
+const MATH=[
+ ['word','תפוח עולה 3 ₪ ובננה עולה 2 ₪. כמה נשלם על 2 תפוחים ובננה אחת?',['8','7','9','5'],'2 תפוחים: 3 + 3 = 6 ₪. ועוד בננה: 6 + 2 = 8 ₪.'],
+ ['word','לנועה היו 20 ₪. היא קנתה מחברת ב־7 ₪ ועט ב־5 ₪. כמה כסף נשאר לה?',['8','12','13','6'],'היא הוציאה 7 + 5 = 12 ₪. נשאר לה 20 − 12 = 8 ₪.'],
+ ['word','עיפרון עולה 4 ₪. מחק עולה 2 ₪ פחות מהעיפרון. כמה עולים עיפרון ומחק יחד?',['6','2','10','8'],'המחק עולה 4 − 2 = 2 ₪. יחד: 4 + 2 = 6 ₪.'],
+ ['word','במכולת יש 3 שקיות, ובכל שקית 5 לחמניות. כמה לחמניות יש בסך הכול?',['15','8','12','20'],'5 + 5 + 5 = 15.'],
+ ['word','יוסי קנה 4 גלידות זהות ושילם 20 ₪. כמה עולה גלידה אחת?',['5','4','16','24'],'אם גלידה עולה 5 ₪, אז 5 + 5 + 5 + 5 = 20.'],
+ ['word','בקופסה היו 12 עוגיות. אורי אכל חצי מהן. כמה עוגיות נשארו?',['6','10','4','12'],'חצי מ־12 זה 6. אורי אכל 6, ונשארו 6.'],
+ ['word','לתמר יש 9 מדבקות. ליעל יש 3 מדבקות יותר מלתמר. כמה מדבקות יש לשתיהן יחד?',['21','12','15','18'],'ליעל יש 9 + 3 = 12. יחד: 9 + 12 = 21. שימו לב ששואלים על שתיהן, ולא רק על יעל.'],
+ ['word','שוקולד ומסטיק עולים יחד 10 ₪. השוקולד יקר מהמסטיק ב־6 ₪. כמה עולה המסטיק?',['2','4','6','8'],'אם המסטיק עולה 2 ₪, השוקולד עולה 2 + 6 = 8 ₪, ויחד 10 ₪. הרבה ילדים עונים 4, אבל אז השוקולד היה עולה 10 ₪, ויחד 14.'],
+ ['word','בחצר יש 3 תרנגולות ו־2 פרות. כמה רגליים יש לכולן יחד?',['14','10','5','12'],'לתרנגולות: 2 + 2 + 2 = 6 רגליים. לפרות: 4 + 4 = 8 רגליים. יחד 14.'],
+ ['word','גיל בן 7. אחותו גדולה ממנו ב־3 שנים. בת כמה תהיה אחותו בעוד שנתיים?',['12','10','9','5'],'היום היא בת 7 + 3 = 10. בעוד שנתיים היא תהיה בת 12.'],
+ ['word','השעה עכשיו 10 בבוקר. מה תהיה השעה בעוד 4 שעות?',['2 בצהריים','6 בבוקר','12 בצהריים','4 בצהריים'],'מ־10 עד 12 עוברות שעתיים, ועוד שעתיים מגיעים ל־2 בצהריים.'],
+ ['word','רון קורא 5 עמודים בכל יום. אחרי כמה ימים יסיים ספר של 30 עמודים?',['6','5','25','35'],'5, 10, 15, 20, 25, 30. ספרנו 6 ימים.'],
+ ['word','בכיתה יש 24 ילדים. חצי מהם בנים. כמה בנות יש בכיתה?',['12','24','10','14'],'חצי מ־24 זה 12. אם חצי בנים, החצי השני בנות: 12.'],
+ ['word','דני עומד בתור. לפניו 4 ילדים ואחריו 3 ילדים. כמה ילדים עומדים בתור?',['8','7','6','9'],'4 + 3 = 7, ועוד דני עצמו: 8. אל תשכחו לספור את דני!'],
+ ['word','רוצים לחתוך מקל ל־4 חלקים. כמה חיתוכים צריך?',['3','4','5','2'],'חיתוך אחד עושה 2 חלקים, שני חיתוכים עושים 3, ושלושה חיתוכים עושים 4. כדאי לצייר!'],
+ ['word','בבית יש 10 מדרגות. דנה עולה 2 מדרגות בכל צעד. כמה צעדים היא צריכה כדי להגיע למעלה?',['5','10','8','20'],'2, 4, 6, 8, 10. ספרנו 5 צעדים.'],
+ ['word','2 תפוזים שוקלים כמו 4 תפוחים. כמה תפוחים שוקלים כמו 3 תפוזים?',['6','5','8','12'],'תפוז אחד שוקל כמו 2 תפוחים. לכן 3 תפוזים שוקלים כמו 2 + 2 + 2 = 6 תפוחים.'],
+ ['word','לאורי יש 2 חולצות ו־3 מכנסיים. כמה צירופים שונים של חולצה ומכנסיים הוא יכול ללבוש?',['6','5','3','9'],'כל חולצה אפשר ללבוש עם 3 מכנסיים: 3 צירופים לחולצה הראשונה ו־3 לשנייה. יחד 6.'],
+ ['num','איזה מספר גדול ב־5 מ־17?',['22','12','21','23'],'17 + 5 = 22.'],
+ ['num','חשבתי על מספר. הוספתי לו 6 וקיבלתי 15. על איזה מספר חשבתי?',['9','21','11','8'],'הולכים אחורה: 15 − 6 = 9. בדיקה: 9 + 6 = 15.'],
+ ['num','חשבתי על מספר. הכפלתי אותו ב־2, ואחר כך הוספתי 1, וקיבלתי 11. על איזה מספר חשבתי?',['5','6','10','4'],'הולכים אחורה: 11 − 1 = 10, וחצי מ־10 זה 5. בדיקה: 5 + 5 = 10, ועוד 1 זה 11.'],
+ ['num','איזה מספר הכי קרוב ל־50?',['48','53','45','56'],'48 רחוק מ־50 רק ב־2. המספר 53 רחוק ב־3, 45 ב־5 ו־56 ב־6.'],
+ ['num','כמה מספרים יש בין 10 ל־20, בלי 10 ובלי 20?',['9','10','11','8'],'11, 12, 13, 14, 15, 16, 17, 18, 19. אלה 9 מספרים.'],
+ ['num','מה גדול יותר: <span dir="ltr">3 + 3 + 3 + 3</span> או <span dir="ltr">4 + 4 + 4</span>?',['שניהם שווים','<span dir="ltr">3 + 3 + 3 + 3</span>','<span dir="ltr">4 + 4 + 4</span>','אי אפשר לדעת'],'גם 3 + 3 + 3 + 3 וגם 4 + 4 + 4 שווים ל־12.'],
+ ['num','באיזה מספר ספרת העשרות היא 4 וספרת האחדות היא 7?',['47','74','407','11'],'4 עשרות ו־7 אחדות: 47.'],
+ ['num','מה המספר הזוגי הגדול ביותר שקטן מ־31?',['30','32','29','28'],'30 קטן מ־31 והוא זוגי. 32 גדול מ־31, ו־29 אי־זוגי.'],
+ ['num','אם <span dir="ltr">▲ + ▲ = 10</span>, כמה זה <span dir="ltr">▲ + 3</span>?',['8','13','5','7'],'▲ הוא 5, כי 5 + 5 = 10. לכן 5 + 3 = 8.'],
+ ['num','איזה מספר נמצא בדיוק באמצע בין 20 ל־30?',['25','24','26','50'],'20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30. המספר 25 נמצא בדיוק באמצע.']
+].map((m,i)=>[m[0],m[1],m[2],0,m[3],{id:'M'+i}]);
+
+/* ---------- generators: math ---------- */
+const QM='<span class="qm">?</span>';
+function numQ(ans,extras,fmt=x=>String(x),min=0){
+  const set=[];
+  for(const x of extras){if(Number.isInteger(x)&&x>=min&&x!==ans&&!set.includes(x))set.push(x);if(set.length===3)break}
+  let t=0;while(set.length<3&&t<80){const x=ans+rint(-5,5);t++;if(x>=min&&x!==ans&&!set.includes(x))set.push(x)}
+  const o=shuffle([ans,...set]);return{o:o.map(fmt),a:o.indexOf(ans)};
+}
+function seqFig(items,raw){return `<div class="seq">${items.map(x=>`<div class="sbox${raw?' fig':''}">${x}</div>`).join('<span class="sarr">←</span>')}<span class="sarr">←</span><div class="sbox q${raw?' fig':''}" style="${raw?'width:88px;height:88px':''}">?</div></div>`}
+function genSeq(){
+  const k=rnd(6);let t,ans,e,ex;
+  if(k===0){const d=pick([2,3,4,5,10]),s=rint(1,15);t=[0,1,2,3].map(i=>s+i*d);ans=s+4*d;e=`בכל צעד מוסיפים ${d}: <span dir="ltr">${t[3]} + ${d} = ${ans}</span>.`;ex=[ans+1,ans-1,ans+d,ans-d]}
+  else if(k===1){const d=pick([2,3,5,10]),s=rint(4*d+5,4*d+40);t=[0,1,2,3].map(i=>s-i*d);ans=s-4*d;e=`בכל צעד מורידים ${d}: <span dir="ltr">${t[3]} − ${d} = ${ans}</span>.`;ex=[ans+1,ans-1,ans+d,ans+2*d]}
+  else if(k===2){const s=rint(1,10);t=[s,s+1,s+3,s+6];ans=s+10;e='ההפרש גדל בכל פעם: מוסיפים 1, אחר כך 2, אחר כך 3, ועכשיו מוסיפים 4.';ex=[s+9,s+11,s+12,s+8]}
+  else if(k===3){const s=pick([1,2,3,5]);t=[s,s*2,s*4,s*8];ans=s*16;e=`כל מספר הוא פי 2 מהקודם, כלומר המספר ועוד עצמו: <span dir="ltr">${t[3]} + ${t[3]} = ${ans}</span>.`;ex=[t[3]+t[2],ans+2,ans-2,t[3]+s]}
+  else if(k===4){const a=rint(3,5),b=rint(1,a-1),s=rint(2,12);t=[s,s+a,s+a-b,s+2*a-b,s+2*a-2*b];ans=s+3*a-2*b;e=`לסירוגין: מוסיפים ${a}, אחר כך מורידים ${b}, וחוזר חלילה. אחרי ${t[4]} מוסיפים ${a}.`;ex=[t[4]-b,ans+1,ans-1,ans+b]}
+  else {const s=rint(1,6);t=[s,10,s+1,20,s+2,30];ans=s+3;e=`יש כאן שתי סדרות שמתחלפות: ${s}, ${s+1}, ${s+2}… וגם 10, 20, 30. עכשיו תורה של הסדרה הראשונה: ${ans}.`;ex=[40,s+4,31,s+2]}
+  return Object.assign({type:'seq',area:'math',q:'איזה מספר מתאים במקום סימן השאלה?',fig:seqFig(t),e},numQ(ans,ex));
+}
+function genMissing(){
+  const k=rnd(3);let s,ans,e,ex;
+  if(k===0){const a=rint(3,15),x=rint(2,15);ans=x;s=`${a} + ${QM} = ${a+x}`;e=`כמה צריך להוסיף ל־${a} כדי להגיע ל־${a+x}? <span dir="ltr">${a+x} − ${a} = ${x}</span>.`;ex=[a+x+a,x+1,x-1,a]}
+  else if(k===1){const a=rint(2,12),b=rint(3,15);ans=a+b;s=`${QM} − ${a} = ${b}`;e=`מהמספר החסר הורידו ${a} ונשאר ${b}. לכן מחברים: <span dir="ltr">${b} + ${a} = ${ans}</span>.`;ex=[b-a,ans+1,ans-1,b]}
+  else {const a=rint(4,12),b=rint(4,12),c=rint(2,a+b-2);ans=a+b-c;s=`${a} + ${b} = ${c} + ${QM}`;e=`<span dir="ltr">${a} + ${b} = ${a+b}</span>. כמה צריך להוסיף ל־${c} כדי להגיע ל־${a+b}? ${ans}.`;ex=[a+b,ans+1,ans-1,a+b+c]}
+  return Object.assign({type:'num',area:'math',q:'איזה מספר חסר כדי שהתרגיל יהיה נכון?',fig:`<div class="eq" dir="ltr">${s}</div>`,e},numQ(ans,ex));
+}
+const ITEMS=[{s:'מחברת',p:'מחברות',g:'f'},{s:'עט',p:'עטים',g:'m'},{s:'מחק',p:'מחקים',g:'m'},{s:'סוכרייה',p:'סוכריות',g:'f'},{s:'תפוח',p:'תפוחים',g:'m'},{s:'לחמנייה',p:'לחמניות',g:'f'},{s:'ארטיק',p:'ארטיקים',g:'m'},{s:'בקבוק מים',p:'בקבוקי מים',g:'m'},{s:'עוגייה',p:'עוגיות',g:'f'}];
+const NAMES=[['דנה','f'],['יואב','m'],['נועה','f'],['איתי','m'],['מאיה','f'],['עומר','m'],['שירה','f'],['אורי','m']];
+const one=it=>it.g==='f'?'אחת':'אחד';
+const cnt=(n,it)=>n===1?`${it.s} ${one(it)}`:`${n} ${it.p}`;
+const vav=s=>/^\d/.test(s)?'ו־'+s:'ו'+s;
+const plus=(n,p)=>Array(n).fill(p).join(' + ');
+function genGrocery(){
+  const k=rnd(3),[nm,g]=pick(NAMES),f=g==='f';let q,ans,e,ex;
+  if(k===0){
+    const [i1,i2]=shuffle(ITEMS).slice(0,2),p1=rint(2,8),p2=rint(1,8),c1=rint(2,3),c2=rint(1,2);ans=c1*p1+c2*p2;
+    q=`במכולת: ${i1.s} עולה ${p1} ₪, ו${i2.s} עולה ${p2} ₪.<br>${nm} ${f?'קנתה':'קנה'} ${cnt(c1,i1)} ${vav(cnt(c2,i2))}. כמה ${f?'היא שילמה':'הוא שילם'}?`;
+    e=`${i1.p}: <span dir="ltr">${plus(c1,p1)} = ${c1*p1}</span>. ${c2===1?i2.s:i2.p}: ${c2===1?p2:`<span dir="ltr">${plus(c2,p2)} = ${c2*p2}</span>`}. ביחד: <span dir="ltr">${c1*p1} + ${c2*p2} = ${ans}</span> ₪.`;
+    ex=[p1+p2,c1*p1+p2,ans+1,ans-1,ans+p1];
+  }else if(k===1){
+    const it=pick(ITEMS),c=rint(2,4),p=rint(2,6),tot=c*p,N=tot<10?pick([10,20]):(tot<20?pick([20,50]):50);ans=N-tot;
+    q=`ל${nm} היו ${N} ₪. ${f?'היא קנתה':'הוא קנה'} ${c} ${it.p}, ${it.g==='f'?'כל אחת':'כל אחד'} ב־${p} ₪. כמה כסף נשאר ${f?'לה':'לו'}?`;
+    e=`${c} ${it.p} עולים <span dir="ltr">${plus(c,p)} = ${tot}</span> ₪. נשאר: <span dir="ltr">${N} − ${tot} = ${ans}</span> ₪.`;
+    ex=[N-p,tot,ans+p,ans-1,ans+1];
+  }else{
+    const it=pick(ITEMS),c=rint(2,5),p=rint(2,6),T=c*p;ans=p;
+    q=`${nm} ${f?'קנתה':'קנה'} ${c} ${it.p} ${it.g==='f'?'זהות':'זהים'} ${f?'ושילמה':'ושילם'} ${T} ₪ בסך הכול. כמה עולה ${it.s} ${one(it)}?`;
+    e=`בודקים: <span dir="ltr">${plus(c,p)} = ${T}</span>. לכן ${it.s} ${one(it)} עולה ${p} ₪.`;
+    ex=[T-c,p+1,p-1,c,T];
+  }
+  return Object.assign({type:'word',area:'math',q,e},numQ(ans,ex,String,1));
+}
+
+/* ---------- generators: shapes ---------- */
+const SH=['circle','square','triangle','diamond'];
+const COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const SHN={circle:'עיגול',square:'ריבוע',triangle:'משולש',diamond:'מעוין'};
+function shp(k,cx,cy,r,fill){
+  const st=`fill="${fill}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"`;
+  const f=n=>Math.round(n*10)/10;
+  if(k==='circle')return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" ${st}/>`;
+  if(k==='square')return `<rect x="${f(cx-r*.85)}" y="${f(cy-r*.85)}" width="${f(r*1.7)}" height="${f(r*1.7)}" rx="2" ${st}/>`;
+  if(k==='triangle')return `<polygon points="${[[cx,cy-r],[cx+r*.97,cy+r*.78],[cx-r*.97,cy+r*.78]].map(p=>p.map(f).join(',')).join(' ')}" ${st}/>`;
+  return `<polygon points="${[[cx,cy-r],[cx+r*.8,cy],[cx,cy+r],[cx-r*.8,cy]].map(p=>p.map(f).join(',')).join(' ')}" ${st}/>`;
+}
+function layout(n){
+  if(n===1)return[[40,40,25]];
+  const S=80,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),cell=(S-10)/Math.max(cols,rows),r=cell*.37,out=[];
+  for(let i=0;i<n;i++){const row=Math.floor(i/cols),inRow=row===rows-1?n-row*cols:cols,col=i%cols;
+    out.push([S/2+(col-(inRow-1)/2)*cell,S/2+(row-(rows-1)/2)*cell,r])}
+  return out;
+}
+const svgw=inner=>`<svg class="sv" viewBox="0 0 80 80" aria-hidden="true">${inner}</svg>`;
+const cellSvg=(k,n,fill)=>svgw(layout(n).map(([x,y,r])=>shp(k,x,y,r,fill)).join(''));
+const arrow=(a,fill='var(--c2)')=>svgw(`<g transform="rotate(${a} 40 40)"><path d="M40 9 L61 34 H48 V69 H32 V34 H19 Z" fill="${fill}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></g>`);
+function genMatrix(){
+  const sh=shuffle(SH).slice(0,3),col=shuffle(COL).slice(0,3),v=rnd(3);let cell,opts,e;
+  if(v===0){cell=(r,c)=>cellSvg(sh[r],c+1,col[r]);opts=[cell(2,2),cell(0,2),cell(2,0),cell(1,1)];
+    e=`בכל שורה מופיעה אותה צורה באותו צבע, ובכל טור מספר הצורות קבוע (1, 2, 3). בשורה התחתונה יש ${SHN[sh[2]]}, ובטור האחרון יש 3 צורות.`}
+  else if(v===1){cell=(r,c)=>cellSvg(sh[r],1,col[c]);opts=[cell(2,2),cell(0,2),cell(2,0),cell(1,1)];
+    e=`בכל שורה אותה צורה, ובכל טור אותו צבע. חסר ה${SHN[sh[2]]} של השורה התחתונה, בצבע של הטור האחרון.`}
+  else{cell=(r,c)=>cellSvg(sh[(r+c)%3],c+1,col[(r+c)%3]);opts=[cellSvg(sh[1],3,col[1]),cellSvg(sh[2],3,col[2]),cellSvg(sh[1],2,col[1]),cellSvg(sh[0],1,col[0])];
+    e=`בכל שורה ובכל טור כל צורה מופיעה פעם אחת, ובכל טור מספר הצורות קבוע. בטור האחרון יש 3 צורות, והצורה שעוד לא הופיעה בשורה התחתונה היא ${SHN[sh[1]]}.`}
+  let g='';for(let r=0;r<3;r++)for(let c=0;c<3;c++)g+=(r===2&&c===2)?'<div class="q">?</div>':`<div>${cell(r,c)}</div>`;
+  const order=shuffle([0,1,2,3]);
+  return{type:'mat',area:'shape',q:'מה חסר במקום סימן השאלה?',fig:`<div class="matrix">${g}</div>`,o:order.map(i=>opts[i]),a:order.indexOf(0),vis:1,e};
+}
+function genRotation(){
+  const step=pick([90,90,45]),dir=pick([1,-1]),a0=pick([0,90,180,270]),ang=i=>a0+i*step*dir,ans=ang(3);
+  const c=step===90?[ans,ans+90,ans+180,ans+270]:[ans,ans+45,ans-45,ans+180];
+  const order=shuffle([0,1,2,3]);
+  return{type:'srs',area:'shape',q:'מה מגיע במקום סימן השאלה?',fig:seqFig([0,1,2].map(i=>arrow(ang(i))),1),o:order.map(i=>arrow(c[i])),a:order.indexOf(0),vis:1,
+    e:`החץ מסתובב בכל פעם ${step===90?'רבע סיבוב':'שמינית סיבוב (חצי מרבע סיבוב)'} ${dir>0?'עם כיוון השעון':'נגד כיוון השעון'}. ממשיכים את אותו סיבוב עוד פעם אחת.`};
+}
+function genGrow(){
+  const pats=[[1,2,3,4],[1,3,5,7],[2,4,6,8],[1,2,4,8],[9,7,5,3],[8,6,4,2],[2,3,4,5]],p=pick(pats),k=pick(SH),c=pick(COL),ans=p[3];
+  const d=p[1]-p[0],lin=p[2]-p[1]===d;
+  const e=!lin?'מספר הצורות מוכפל בכל פעם: 1, 2, 4, ולכן אחר כך 8.':(d>0?`בכל פעם מתווספות ${d===1?'צורה אחת':d+' צורות'}. אחרי ${p[2]} באות ${ans}.`:`בכל פעם יורדות ${-d} צורות. אחרי ${p[2]} באות ${ans}.`);
+  return Object.assign({type:'srs',area:'shape',q:'מה מגיע במקום סימן השאלה?',fig:seqFig(p.slice(0,3).map(n=>cellSvg(k,n,c)),1),vis:1,e},numQ(ans,[ans+1,ans-1,ans+2,ans-2],n=>cellSvg(k,n,c),1));
+}
+function genOdd(){
+  const v=rnd(3),odd=rnd(4);let figs,e;
+  if(v===0){const outs=shuffle(SH),cols=shuffle(COL);
+    figs=outs.map((o,i)=>{const inner=i===odd?pick(SH.filter(s=>s!==o)):o;return svgw(shp(o,40,42,31,cols[i])+shp(inner,40,45,11,'var(--paper)'))});
+    e='בכל תמונה יש צורה גדולה, ובתוכה צורה קטנה זהה לה. רק בתמונה אחת הצורה הקטנה שונה מהגדולה.'}
+  else if(v===1){const a=pick([0,90,180,270]),cols=shuffle(COL),b=a+pick([90,180,270]);
+    figs=[0,1,2,3].map(i=>arrow(i===odd?b:a,cols[i]));e='שלושה חיצים מצביעים לאותו כיוון. הצבע לא משנה כאן, רק הכיוון.'}
+  else{const n=rint(3,5),m=n+pick([1,-1]),kinds=shuffle(SH),cols=shuffle(COL);
+    figs=[0,1,2,3].map(i=>cellSvg(kinds[i],i===odd?m:n,cols[i]));e=`בשלוש תמונות יש ${n} צורות, ובאחת יש ${m}. סוג הצורה והצבע לא משנים כאן.`}
+  return{type:'oddv',area:'shape',q:'איזו תמונה שונה מכל השאר?',o:figs,a:odd,vis:1,e};
+}
+
+/* ---------- building question sets ---------- */
+function fromStatic(it,area){
+  const [type,q,opts,a,e,x]=it,order=x.keep?opts.map((_,i)=>i):shuffle(opts.map((_,i)=>i));
+  return{id:x.id,type,area,q,p:x.p?PASS[x.p]:null,pid:x.p||'',o:order.map(i=>opts[i]),a:order.indexOf(a),e};
+}
+function pickStatic(bank,filter,n,area){
+  const items=shuffle(bank.filter(filter)).sort((u,w)=>(store.seen[u[5].id]||0)-(store.seen[w[5].id]||0));
+  return items.slice(0,n).map(it=>fromStatic(it,area));
+}
+const GEN={seq:genSeq,num:genMissing,word:genGrocery,mat:genMatrix,srs:()=>pick([genRotation,genGrow])(),oddv:genOdd};
+function gens(types,n){const out=[];for(let i=0;i<n;i++)out.push(GEN[types[i%types.length]]());return out}
+function byOrder(qs){return qs.sort((u,w)=>TYPE_ORDER.indexOf(u.type)-TYPE_ORDER.indexOf(w.type)||(u.pid||'').localeCompare(w.pid||''))}
+function areaSet(area,type,n,exam){
+  if(area==='lang'){
+    const qs=pickStatic(LANG,it=>!type||it[0]===type,n,'lang');
+    return exam||!type?byOrder(qs):qs;
+  }
+  if(area==='math'){
+    if(type==='seq')return gens(['seq'],n);
+    const nStatic=type?Math.ceil(n/2):Math.round(n*.45);
+    const st=pickStatic(MATH,it=>!type||it[0]===type,nStatic,'math');
+    const g=gens(type?[type]:shuffle(['seq','word','seq','num']),n-st.length);
+    const all=shuffle(st.concat(g));return exam?byOrder(all):all;
+  }
+  const g=gens(type?[type]:shuffle(['mat','srs','oddv']),n);return exam?byOrder(g):shuffle(g);
+}
+function practiceSet(area,type,n){
+  if(area!=='mix')return areaSet(area,type,n,false);
+  const a=Math.round(n*.4),b=Math.round(n*.4);
+  return shuffle(areaSet('lang',null,a).concat(areaSet('math',null,b),areaSet('shape',null,n-a-b)));
+}
+
+/* ---------- rendering pieces ---------- */
+function qBody(q){
+  return `${q.p?`<div class="passage">${q.p}</div>`:''}
+  <div class="instr">${TYPES[q.type].i}</div>
+  <div class="qtext">${q.q}</div>
+  ${q.fig?`<div class="figwrap">${q.fig}</div>`:''}`;
+}
+function updateStars(){document.getElementById('starpill').innerHTML=`${starSvg()} <span>${store.stars}</span>`}
+function setNav(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function burst(el){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<8;i++){const s=document.createElement('div');s.className='burst';s.innerHTML=starSvg();
+    const ang=Math.PI*2*i/8,d=60+rnd(40);s.style.left=(cx-13)+'px';s.style.top=(cy-13)+'px';
+    s.style.setProperty('--dx',Math.cos(ang)*d+'px');s.style.setProperty('--dy',Math.sin(ang)*d+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
+}
+
+/* ---------- routing ---------- */
+let S=null,timer=null,cur='home',setup={area:'lang',type:null,n:10},exSetup={lang:true,math:true,shape:true,mins:25};
+const VIEWS={home:viewHome,practice:viewPractice,exam:viewExam,progress:viewProgress,tips:viewTips};
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function go(v){
+  if(S&&S.mode==='exam'&&!S.finished&&cur==='quiz'&&v!=='quiz'){
+    if(!S.leaveOk){S.leaveOk=v;drawExam();const w=document.getElementById('leavewarn');if(w)w.scrollIntoView({block:'center'});return}
+  }
+  stopTimer();cur=v;setNav(v);
+  try{history.replaceState(null,'','#'+v)}catch(e){}
+  VIEWS[v]();window.scrollTo(0,0);
+}
+
+/* ---------- home ---------- */
+function streak(){
+  const days=new Set(store.sessions.map(s=>new Date(s.d).toDateString()));let n=0;const d=new Date();
+  if(!days.has(d.toDateString()))d.setDate(d.getDate()-1);
+  while(days.has(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n;
+}
+function totals(){let c=0,t=0;for(const k in store.types){c+=store.types[k].c;t+=store.types[k].t}return{c,t}}
+function viewHome(){
+  const nm=store.name?esc(store.name):'',tt=totals();
+  V.innerHTML=`<div class="stack">
+  <section class="hero">${owlSvg()}<div class="lead">
+    <h1>${nm?`שלום ${nm}!`:'שלום!'} בואו נתאמן למבחן המחוננים</h1>
+    <p class="muted" style="margin-top:6px">תרגול למבחן שלב א' לכיתה ב': שפה, חשבון וצורות. אפשר לתרגל עם הסברים, או לעשות מבחן לדוגמה עם שעון.</p>
+    ${nm?'':`<form class="namebox" onsubmit="event.preventDefault();saveName()"><input id="nameIn" placeholder="איך קוראים לך?" maxlength="20" autocomplete="off"><button class="btn sun" type="submit">שמירה</button></form>`}
+  </div></section>
+  <div class="tiles">
+    <button class="tile" onclick="go('practice')"><span class="ic" style="background:var(--hl)">${icon('pencil')}</span><h3>תרגול</h3><p>שאלה אחרי שאלה, עם הסבר מיד אחרי כל תשובה.</p></button>
+    <button class="tile" onclick="go('exam')"><span class="ic" style="background:var(--ok-bg)">${icon('clock')}</span><h3>מבחן לדוגמה</h3><p>כמו במבחן האמיתי: שעון, בלי רמזים, ציון בסוף.</p></button>
+    <button class="tile" onclick="go('progress')"><span class="ic" style="background:var(--bad-bg)">${icon('chart')}</span><h3>ההתקדמות שלי</h3><p>במה אני חזק, ומה כדאי לחזק.</p></button>
+  </div>
+  <div class="mini">
+    <div class="stat"><b>${store.stars}</b><span>כוכבים</span></div>
+    <div class="stat"><b>${streak()}</b><span>ימים ברצף</span></div>
+    <div class="stat"><b>${tt.t?Math.round(tt.c/tt.t*100)+'%':'—'}</b><span>תשובות נכונות</span></div>
+  </div>
+  <div class="card row" style="justify-content:space-between"><div style="min-width:0;flex:1 1 260px"><h3>למורה (זה אתה!)</h3><p class="muted small">מבנה המבחן, טיפים ללימוד ותוכנית של שבועיים.</p></div><button class="btn ghost" onclick="go('tips')">לפינת המורה</button></div>
+  </div>`;
+}
+function saveName(){const v=document.getElementById('nameIn').value.trim();if(v){store.name=v;save();viewHome()}}
+
+/* ---------- practice setup ---------- */
+function viewPractice(){
+  const areas=[['lang','שפה','חשיבה מילולית'],['math','חשבון','חשיבה כמותית'],['shape','צורות','חשיבה חזותית'],['mix','מעורב','קצת מהכול']];
+  const types=setup.area==='mix'?[]:TYPE_ORDER.filter(t=>TYPES[t].a===setup.area);
+  V.innerHTML=`<div class="stack">
+   <div><h2>תרגול עם הסברים</h2><p class="muted">אחרי כל תשובה מופיע הסבר. כל תשובה נכונה שווה כוכב.</p></div>
+   <div class="card stack">
+    <div><div class="label">במה מתאמנים?</div><div class="choice">${areas.map(([k,n,s])=>`<button class="${setup.area===k?'on':''}" onclick="setup.area='${k}';setup.type=null;viewPractice()"><b>${n}</b><span>${s}</span></button>`).join('')}</div></div>
+    ${types.length?`<div><div class="label">איזה סוג שאלות?</div><div class="chips"><button class="${!setup.type?'on':''}" onclick="setup.type=null;viewPractice()">הכול</button>${types.map(t=>`<button class="${setup.type===t?'on':''}" onclick="setup.type='${t}';viewPractice()">${TYPES[t].n}</button>`).join('')}</div></div>`:''}
+    <div><div class="label">כמה שאלות?</div><div class="chips">${[5,10,15,20].map(n=>`<button class="${setup.n===n?'on':''}" onclick="setup.n=${n};viewPractice()">${n}</button>`).join('')}</div></div>
+    <div><button class="btn" onclick="startPractice()">מתחילים!</button></div>
+   </div></div>`;
+}
+function startPractice(area=setup.area,type=setup.type,n=setup.n){
+  const qs=practiceSet(area,type,n);
+  S={mode:'practice',area,type,qs,i:0,res:[]};cur='quiz';setNav('practice');drawPractice();window.scrollTo(0,0);
+}
+function drawPractice(){
+  const q=S.qs[S.i],n=S.qs.length,r=S.res[S.i],good=S.res.filter(x=>x&&x.ok).length;
+  V.innerHTML=`<div class="stack">
+   <div class="qhead"><span class="chip">${TYPES[q.type].n}</span><span class="count">שאלה ${S.i+1} מתוך ${n}</span><span class="end"><span class="starpill">${starSvg()} ${good}</span></span></div>
+   <div class="bar"><i style="width:${(S.i+(r?1:0))/n*100}%"></i></div>
+   <section class="qcard">${qBody(q)}
+    <div class="opts${q.vis?' vis':''}" role="group" aria-label="תשובות">${q.o.map((o,k)=>{
+      let c='opt';if(r){if(k===q.a)c+=' right';else if(k===r.pick)c+=' wrong'}
+      return `<button class="${c}" id="o${k}" ${r?'disabled':''} onclick="pAnswer(${k})"><span class="let">${LET[k]}</span><span class="ot">${o}</span></button>`}).join('')}</div>
+    ${r?`<div class="fb ${r.ok?'ok':'bad'}" id="fb"><b>${r.ok?r.praise:'כמעט! התשובה הנכונה היא '+LET[q.a]}</b><p>${q.e}</p><div><button class="btn" id="nextBtn" onclick="pNext()">${S.i===n-1?'לסיכום':'לשאלה הבאה'}</button></div></div>`:''}
+   </section>
+   <div><button class="btn ghost" onclick="finishPractice(true)">סיום עכשיו</button></div>
+  </div>`;
+}
+function pAnswer(k){
+  const q=S.qs[S.i];if(S.res[S.i])return;const ok=k===q.a;
+  S.res[S.i]={pick:k,ok,praise:pick(PRAISE)};
+  if(q.id)store.seen[q.id]=(store.seen[q.id]||0)+1;
+  drawPractice();
+  const fb=document.getElementById('fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const nb=document.getElementById('nextBtn');if(nb)nb.focus({preventScroll:true});
+  if(ok)burst(document.getElementById('o'+k));
+}
+function pNext(){if(S.i<S.qs.length-1){S.i++;drawPractice();window.scrollTo(0,0)}else finishPractice()}
+function finishPractice(early){
+  const items=S.qs.map((q,i)=>({q,pick:S.res[i]?S.res[i].pick:null,ok:!!(S.res[i]&&S.res[i].ok)})).filter((x,i)=>S.res[i]);
+  if(!items.length){go('practice');return}
+  record('practice',S.area,items);
+  viewResults({title:'סיכום התרגול',items,parts:null});
+}
+
+/* ---------- exam ---------- */
+const EXAM_N={lang:20,math:20,shape:10};
+function viewExam(){
+  const parts=[['lang','חלק שפה','20 שאלות: אנלוגיות, מילה יוצאת דופן, משמעות מילים, השלמת משפטים, היגיון והבנת הנקרא'],['math','חלק חשבון','20 שאלות: בעיות מילוליות ובעיות מכולת, סדרות מספרים וחשיבה מספרית'],['shape','חלק צורות (בונוס)','10 שאלות: מטריצות, סדרות צורות וצורה יוצאת דופן']];
+  V.innerHTML=`<div class="stack">
+   <div><h2>מבחן לדוגמה</h2><p class="muted">כמו במבחן: אין הסברים בזמן המבחן, אפשר לדלג ולחזור לשאלות, ובסוף רואים ציון והסברים לכל טעות.</p></div>
+   <div class="card stack">
+    <div><div class="label">אילו חלקים?</div><div class="stack" style="gap:10px">${parts.map(([k,n,d])=>`<label class="check"><input type="checkbox" id="ex_${k}" ${exSetup[k]?'checked':''} onchange="exSetup.${k}=this.checked;document.getElementById('exGo').disabled=!(exSetup.lang||exSetup.math||exSetup.shape)"><span><b>${n}</b><br><span class="muted small">${d}</span></span></label>`).join('')}</div></div>
+    <div class="row"><label class="label" for="exMins" style="margin:0">זמן לכל חלק:</label>
+     <select id="exMins" onchange="exSetup.mins=+this.value">${[[0,'ללא הגבלת זמן'],[15,'15 דקות'],[20,'20 דקות'],[25,'25 דקות'],[30,'30 דקות'],[40,'40 דקות']].map(([v,t])=>`<option value="${v}" ${exSetup.mins===v?'selected':''}>${t}</option>`).join('')}</select></div>
+    <p class="note">כדאי להתחיל עם זמן נדיב, ולקצר אותו לאט לאט. ככה מתרגלים לעבוד מהר בלי לחץ. את משך הזמן במבחן האמיתי כדאי לברר מול בית הספר.</p>
+    <div><button class="btn" id="exGo" onclick="startExam()" ${(exSetup.lang||exSetup.math||exSetup.shape)?'':'disabled'}>מתחילים מבחן</button></div>
+   </div></div>`;
+}
+function startExam(){
+  const areas=['lang','math','shape'].filter(a=>exSetup[a]);if(!areas.length)return;
+  S={mode:'exam',parts:areas.map(a=>({area:a,qs:areaSet(a,null,EXAM_N[a],true),ans:[],left:exSetup.mins*60,timed:exSetup.mins>0})),pi:0,qi:0,inter:true};
+  cur='quiz';setNav('exam');drawExam();window.scrollTo(0,0);
+}
+const PARTN=['א','ב','ג'];
+function fmtT(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function startTimer(){
+  stopTimer();const P=S.parts[S.pi];if(!P.timed)return;
+  timer=setInterval(()=>{P.left--;const el=document.getElementById('tm');if(el){el.textContent=fmtT(Math.max(0,P.left));el.classList.toggle('low',P.left<=60)}
+    if(P.left<=0){stopTimer();S.timeUp=true;finishPart(true)}},1000);
+}
+function drawExam(){
+  const P=S.parts[S.pi];
+  if(S.inter){
+    const prev=S.pi>0?S.parts[S.pi-1]:null;
+    V.innerHTML=`<div class="stack"><section class="qcard" style="align-items:flex-start">
+      ${prev?`<div class="note">${S.timeUp?'נגמר הזמן לחלק הקודם. ':''}חלק ${PARTN[S.pi-1]} הסתיים. אפשר לנוח רגע, לשתות מים, ולהמשיך.</div>`:''}
+      <h2>חלק ${PARTN[S.pi]}: ${AREAS[P.area].n}</h2>
+      <p>${P.qs.length} שאלות. ${P.timed?`יש לך ${P.left/60} דקות.`:'אין הגבלת זמן.'}</p>
+      <p class="muted">אם שאלה קשה, אפשר לדלג ולחזור אליה בסוף. בכל שאלה רק תשובה אחת נכונה.</p>
+      <button class="btn" onclick="S.inter=false;S.timeUp=false;S.qi=0;drawExam();startTimer()">התחלת חלק ${PARTN[S.pi]}</button>
+    </section></div>`;return;
+  }
+  const q=P.qs[S.qi],n=P.qs.length,sel=P.ans[S.qi],answered=P.ans.filter(x=>x!=null).length;
+  V.innerHTML=`<div class="stack">
+   <div class="qhead"><span class="chip">חלק ${PARTN[S.pi]}: ${AREAS[P.area].n}</span><span class="count">שאלה ${S.qi+1} מתוך ${n}</span>
+    <span class="end">${P.timed?`<span class="timer${P.left<=60?' low':''}" id="tm" aria-label="זמן שנשאר">${fmtT(Math.max(0,P.left))}</span>`:''}</span></div>
+   <div class="bar"><i style="width:${answered/n*100}%"></i></div>
+   ${S.leaveOk?`<div class="warn" id="leavewarn"><b>לצאת מהמבחן?</b><span>התשובות במבחן הזה לא יישמרו.</span><div class="row"><button class="btn ghost" onclick="S.leaveOk=null;drawExam()">להמשיך במבחן</button><button class="btn" onclick="const v=S.leaveOk;S.finished=true;go(v)">לצאת</button></div></div>`:''}
+   <section class="qcard">${qBody(q)}
+    <div class="opts${q.vis?' vis':''}" role="group" aria-label="תשובות">${q.o.map((o,k)=>`<button class="opt${sel===k?' sel':''}" onclick="eAnswer(${k})" aria-pressed="${sel===k}"><span class="let">${LET[k]}</span><span class="ot">${o}</span></button>`).join('')}</div>
+    <div class="navrow"><button class="btn ghost" onclick="eGo(${S.qi-1})" ${S.qi===0?'disabled':''}>→ הקודמת</button>
+     ${S.qi<n-1?`<button class="btn" onclick="eGo(${S.qi+1})">הבאה ←</button>`:`<button class="btn sun" onclick="finishPart()">סיום החלק</button>`}</div>
+   </section>
+   <div class="card stack" style="gap:10px"><div class="label" style="margin:0">מעבר מהיר בין שאלות (כחול = עניתי)</div>
+    <div class="dots">${P.qs.map((_,i)=>`<button class="${P.ans[i]!=null?'ans':''}${i===S.qi?' cur':''}" onclick="eGo(${i})" aria-label="שאלה ${i+1}">${i+1}</button>`).join('')}</div>
+    <div id="finbox"><button class="btn ghost" onclick="finishPart()">סיום החלק</button></div></div>
+  </div>`;
+}
+function eAnswer(k){const P=S.parts[S.pi];P.ans[S.qi]=k;drawExam()}
+function eGo(i){const P=S.parts[S.pi];if(i<0||i>=P.qs.length)return;S.qi=i;drawExam();window.scrollTo(0,0)}
+function firstEmpty(P){for(let i=0;i<P.qs.length;i++)if(P.ans[i]==null)return i;return 0}
+function finishPart(force){
+  const P=S.parts[S.pi],left=P.qs.length-P.ans.filter(x=>x!=null).length;
+  if(!force&&left>0){
+    const fb=document.getElementById('finbox');
+    fb.innerHTML=`<div class="warn"><b>נשארו ${left} שאלות בלי תשובה.</b><span>לסיים בכל זאת? אם לא יודעים, כדאי לנחש. ניחוש עדיף על השארת שאלה ריקה.</span><div class="row"><button class="btn ghost" onclick="eGo(${firstEmpty(P)})">לשאלה הראשונה שלא עניתי</button><button class="btn" onclick="finishPart(true)">לסיים את החלק</button></div></div>`;
+    fb.scrollIntoView({block:'center'});return;
+  }
+  stopTimer();
+  for(let i=0;i<P.qs.length;i++)if(P.ans[i]===undefined)P.ans[i]=null;
+  if(S.pi<S.parts.length-1){S.pi++;S.inter=true;drawExam();window.scrollTo(0,0);return}
+  S.finished=true;
+  const parts=S.parts.map(p=>({area:p.area,items:p.qs.map((q,i)=>({q,pick:p.ans[i],ok:p.ans[i]===q.a}))}));
+  const items=parts.flatMap(p=>p.items);
+  items.forEach(x=>{if(x.q.id)store.seen[x.q.id]=(store.seen[x.q.id]||0)+1});
+  record('exam',S.parts.map(p=>p.area).join('+'),items);
+  viewResults({title:'תוצאות המבחן',items,parts});
+}
+
+/* ---------- recording ---------- */
+function record(mode,area,items){
+  const c=items.filter(x=>x.ok).length;
+  store.sessions.push({d:Date.now(),m:mode,a:area,c,t:items.length});
+  if(store.sessions.length>200)store.sessions=store.sessions.slice(-200);
+  for(const x of items){const t=store.types[x.q.type]||(store.types[x.q.type]={c:0,t:0});t.t++;if(x.ok)t.c++}
+  store.stars+=c;save();updateStars();
+}
+
+/* ---------- results ---------- */
+function starsFor(p){return p>=.85?3:p>=.6?2:p>0?1:0}
+function viewResults({title,items,parts}){
+  const c=items.filter(x=>x.ok).length,t=items.length,p=t?c/t:0,st=starsFor(p),nm=store.name?' '+esc(store.name):'';
+  const msg=p>=.85?`מצוין${nm}! עבודה של אלופים.`:p>=.6?`יפה מאוד${nm}! עוד קצת תרגול ואתה שם.`:`כל הכבוד על ההתאמצות${nm}. מכל טעות לומדים משהו חדש.`;
+  const wrong=items.filter(x=>!x.ok);
+  const byType={};items.forEach(x=>{const b=byType[x.q.type]||(byType[x.q.type]={c:0,t:0});b.t++;if(x.ok)b.c++});
+  V.innerHTML=`<div class="stack">
+   <section class="card stack">
+    <h2>${title}</h2>
+    <div class="score"><div class="big">${c}/${t}</div><div class="stars3">${[0,1,2].map(i=>starSvg(i<st?'var(--sun)':'var(--line)')).join('')}</div><p style="flex:1 1 220px;min-width:0">${msg}<br><span class="muted small">הרווחת ${c} כוכבים.</span></p></div>
+    ${parts&&parts.length>1?`<div class="mini">${parts.map(pp=>{const cc=pp.items.filter(x=>x.ok).length;return `<div class="stat"><b>${cc}/${pp.items.length}</b><span>${AREAS[pp.area].n}</span></div>`}).join('')}</div>`:''}
+   </section>
+   <section class="card stack"><h3>לפי סוג שאלה</h3><div class="tbars">${typeBars(byType)}</div></section>
+   ${wrong.length?`<section class="stack" style="gap:10px"><h3>בואו נבין את הטעויות (${wrong.length})</h3>${wrong.map(x=>reviewItem(x)).join('')}</section>`:'<p class="card">אין אף טעות. מושלם!</p>'}
+   <div class="row"><button class="btn" onclick="${parts?"go('exam')":'startPractice(S.area,S.type,S.qs.length)'}">${parts?'מבחן נוסף':'עוד סבב'}</button><button class="btn ghost" onclick="go('progress')">להתקדמות שלי</button><button class="btn ghost" onclick="go('home')">לדף הבית</button></div>
+  </div>`;
+  window.scrollTo(0,0);if(st===3)setTimeout(()=>burst(document.querySelector('.stars3')),200);
+}
+function reviewItem(x){
+  const q=x.q,your=x.pick==null?'<span class="muted">לא ענית</span>':`${LET[x.pick]}. ${q.o[x.pick]}`;
+  const strip=s=>s.replace(/<[^>]+>/g,'');
+  return `<details class="rev"><summary>${TYPES[q.type].n}: ${q.vis?q.q:strip(q.q).slice(0,70)}</summary><div class="in">
+   ${q.p?`<div class="passage">${q.p}</div>`:''}<div class="qtext" style="font-size:18px">${q.q}</div>${q.fig||''}
+   <div class="opts${q.vis?' vis':''}">
+    ${x.pick!=null?`<div class="opt wrong"><span class="let">${LET[x.pick]}</span><span class="ot">${q.vis?q.o[x.pick]:'התשובה שלך: '+q.o[x.pick]}</span></div>`:`<div class="opt"><span class="ot">${your}</span></div>`}
+    <div class="opt right"><span class="let">${LET[q.a]}</span><span class="ot">${q.vis?q.o[q.a]:'התשובה הנכונה: '+q.o[q.a]}</span></div>
+   </div>
+   <div class="fb ok"><p>${q.e}</p></div></div></details>`;
+}
+function typeBars(byType){
+  const rows=TYPE_ORDER.filter(t=>byType[t]&&byType[t].t).map(t=>{const b=byType[t],p=Math.round(b.c/b.t*100);
+    const col=p>=80?'var(--leaf)':p>=60?'var(--sun)':'var(--coral)';
+    return `<div class="tbar"><span>${TYPES[t].n}</span><span class="track"><i style="width:${Math.max(p,3)}%;background:${col}"></i></span><span class="pct">${p}%</span></div>`});
+  return rows.join('')||'<p class="muted">עוד אין נתונים.</p>';
+}
+
+/* ---------- progress ---------- */
+function viewProgress(){
+  const tt=totals(),T=store.types;
+  const ranked=TYPE_ORDER.filter(t=>T[t]&&T[t].t>=4).sort((a,b)=>T[a].c/T[a].t-T[b].c/T[b].t);
+  const weak=ranked.filter(t=>T[t].c/T[t].t<.7).slice(0,3);
+  const strong=ranked.slice().reverse().filter(t=>T[t].c/T[t].t>=.85).slice(0,3);
+  const untried=TYPE_ORDER.filter(t=>!T[t]||!T[t].t);
+  const hist=store.sessions.slice().reverse().slice(0,12);
+  const areaName=a=>a==='mix'?'מעורב':a.split('+').map(x=>AREAS[x]?AREAS[x].n:x).join(' + ');
+  V.innerHTML=`<div class="stack">
+   <div><h2>ההתקדמות${store.name?' של '+esc(store.name):' שלי'}</h2><p class="muted small">הנתונים נשמרים בדפדפן הזה בלבד. כדאי להתאמן תמיד מאותו מכשיר ומאותו דפדפן.</p></div>
+   <div class="mini"><div class="stat"><b>${store.stars}</b><span>כוכבים</span></div><div class="stat"><b>${store.sessions.length}</b><span>אימונים</span></div><div class="stat"><b>${tt.t?Math.round(tt.c/tt.t*100)+'%':'—'}</b><span>מתוך ${tt.t} שאלות</span></div></div>
+   ${tt.t?`<section class="card stack"><h3>מה כדאי לתרגל עכשיו</h3>
+     ${weak.length?`<p>כדאי לחזק: ${weak.map(t=>`<b>${TYPES[t].n}</b>`).join(', ')}.</p><div class="row">${weak.map(t=>`<button class="btn sun" onclick="startPractice('${TYPES[t].a}','${t}',10)">תרגול ${TYPES[t].n}</button>`).join('')}</div>`:'<p>אין כרגע נושא חלש במיוחד. כדאי לעשות מבחן לדוגמה מלא.</p>'}
+     ${strong.length?`<p class="muted">חזק ב: ${strong.map(t=>TYPES[t].n).join(', ')}.</p>`:''}
+     ${untried.length?`<p class="muted small">עוד לא תרגלנו: ${untried.map(t=>TYPES[t].n).join(', ')}.</p>`:''}
+   </section>
+   <section class="card stack"><h3>הצלחה לפי סוג שאלה</h3><div class="tbars">${typeBars(T)}</div><p class="muted small">ירוק: 80% ומעלה. צהוב: 60% עד 79%. אדום: פחות מ־60%. נושא נחשב לחלש רק אחרי 4 שאלות לפחות.</p></section>
+   <section class="card stack"><h3>אימונים אחרונים</h3><div class="tablewrap"><table class="hist"><thead><tr><th>תאריך</th><th>סוג</th><th>תחום</th><th>ציון</th></tr></thead><tbody>
+    ${hist.map(s=>`<tr><td class="n">${new Date(s.d).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})} ${new Date(s.d).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</td><td>${s.m==='exam'?'מבחן':'תרגול'}</td><td>${areaName(s.a)}</td><td class="n">${s.c}/${s.t} (${Math.round(s.c/s.t*100)}%)</td></tr>`).join('')}
+   </tbody></table></div></section>
+   <section class="card stack" id="resetbox"><button class="btn ghost" onclick="askReset()">איפוס כל הנתונים</button></section>`
+   :`<section class="card stack" style="align-items:flex-start"><h3>עוד לא התאמנו</h3><p>אחרי התרגול הראשון יופיעו כאן הציונים, הנושאים החזקים והנושאים שכדאי לחזק.</p><button class="btn" onclick="go('practice')">לתרגול הראשון</button></section>`}
+  </div>`;
+}
+function askReset(){document.getElementById('resetbox').innerHTML=`<div class="warn"><b>למחוק את כל הכוכבים, הציונים וההיסטוריה?</b><span>אי אפשר לבטל את זה.</span><div class="row"><button class="btn ghost" onclick="viewProgress()">ביטול</button><button class="btn" style="background:var(--coral);box-shadow:none" onclick="doReset()">כן, לאפס</button></div></div>`}
+function doReset(){const n=store.name;store={name:n,sessions:[],types:{},stars:0,seen:{}};save();updateStars();viewProgress()}
+
+/* ---------- tips ---------- */
+function viewTips(){
+  V.innerHTML=`<div class="tips">
+  <div><h2>פינת המורה</h2><p class="muted">איך ללמד את אח שלך בצורה שתעבוד, ומה כדאי לדעת על המבחן.</p></div>
+  <section class="card"><h3>מה זה מבחן שלב א'</h3>
+   <p>מבחן איתור ראשוני שכל תלמידי כיתה ב' עושים בבית הספר, בכיתה, בעיפרון ונייר. השאלות אמריקאיות, עם ארבע תשובות ותשובה נכונה אחת. בשנים האחרונות היו במבחן שני חלקים, כל אחד באורך של בערך שיעור:</p>
+   <ul><li><b>שפה:</b> הבנת הנקרא, אוצר מילים, אנלוגיות, מילה יוצאת דופן, השלמת משפטים והיגיון מילולי.</li>
+   <li><b>חשבון:</b> בעיות מילוליות (הרבה "בעיות מכולת" של קנייה ועודף), סדרות מספרים וחשיבה מספרית.</li></ul>
+   <p>תלמידים שמגיעים לציון גבוה בשלב א' מוזמנים לשלב ב', מבחן מעמיק יותר שנערך במרכז בחינה. <b>חלק הצורות</b> באתר הוא תוספת לחיזוק החשיבה. הוא אופייני יותר לשלב ב'.</p>
+   <p class="note">האתר בנוי לפי המבנה שפורסם בשנים קודמות. את הפרטים המדויקים לתשפ״ז (תאריך, משך כל חלק וסוגי השאלות) כדאי לוודא מול המחנכת או היועצת. השאלות באתר הן שאלות תרגול שנכתבו בסגנון המבחן. הן לא שאלות רשמיות של משרד החינוך.</p>
+   <p>שאלות לדוגמה רשמיות של משרד החינוך: <a href="https://meyda.education.gov.il/files/gifted/sinun_b-c_example_heb.pdf" target="_blank" rel="noopener">קובץ שאלות לדוגמה (PDF)</a>. מומלץ לעבור עליהן יחד לפחות פעם אחת.</p>
+  </section>
+  <section class="card"><h3>איך לתרגל</h3>
+   <ul><li><b>קצר וקבוע:</b> 15 עד 20 דקות ביום. זה עדיף על שעתיים פעם בשבוע. ילד בכיתה ב' מתעייף מהר.</li>
+   <li><b>לחשוב בקול:</b> בקשו ממנו להסביר איך הגיע לתשובה. ככה רואים איפה החשיבה נתקעת, ולא רק אם התשובה נכונה.</li>
+   <li><b>לשבח את הדרך:</b> "איך חשבת על זה? מעולה" עובד יותר טוב מ"אתה גאון". ילד ששומע שבחים על המאמץ מוכן להתמודד גם עם שאלות קשות.</li>
+   <li><b>טעות היא חלק מהלמידה:</b> בכל סיכום יש הסבר לכל טעות. עברו עליהם יחד, ואל תדלגו.</li>
+   <li><b>להתחיל בלי שעון:</b> קודם מבינים, ורק אחר כך מוסיפים לחץ זמן. בדף "ההתקדמות שלי" רואים במה כדאי להתמקד.</li></ul>
+  </section>
+  <section class="card"><h3>אסטרטגיות למבחן עצמו</h3>
+   <ol><li><b>לקרוא את כל ארבע התשובות</b> לפני שבוחרים, גם אם הראשונה נראית נכונה.</li>
+   <li><b>לפסול:</b> קודם מוחקים תשובות שבטוח לא נכונות. כך הבחירה קלה יותר.</li>
+   <li><b>לא להיתקע:</b> שאלה קשה? מסמנים אותה, ממשיכים, וחוזרים בסוף.</li>
+   <li><b>לא להשאיר ריק:</b> בסוף כל חלק בודקים שכל שאלה סומנה. אם לא יודעים, מנחשים.</li>
+   <li><b>בבעיות מילוליות:</b> מסמנים את המספרים ואת מה ששואלים. בודקים אם שואלים על אחד או על כולם יחד.</li></ol>
+  </section>
+  <section class="card"><h3>טריקים לפי סוג שאלה</h3>
+   <ul><li><b>אנלוגיות:</b> בונים "משפט קשר" לשתי המילים הראשונות ("ציפור <u>גרה ב</u>קן"), ואז בודקים אותו על המילה השלישית ("דבורה <u>גרה ב</u>…").</li>
+   <li><b>מילה יוצאת דופן:</b> מחפשים מה משותף לשלוש מילים. זהירות מכשילות, כמו עטלף שעף אבל הוא לא ציפור.</li>
+   <li><b>הבנת הנקרא:</b> התשובה כמעט תמיד כתובה בקטע. מלמדים לחזור לקטע ולמצוא את המשפט, ולא לענות מהזיכרון.</li>
+   <li><b>סדרות:</b> כותבים מעל כל שני מספרים את ההפרש ביניהם. אם ההפרשים לא קבועים, בודקים אם הם גדלים או מתחלפים.</li>
+   <li><b>בעיות מכולת:</b> מציירים! עיגולים לתפוחים ומלבנים לשטרות. ובסוף בודקים את התשובה.</li>
+   <li><b>מטריצות וצורות:</b> בודקים דבר אחד בכל פעם: צורה, צבע, מספר וכיוון. בשורות וגם בטורים.</li></ul>
+  </section>
+  <section class="card"><h3>תוכנית לשבועיים</h3>
+   <div class="plan">
+    <div><b>שבוע 1: היכרות</b><p class="small" style="margin-top:6px">כל יום תחום אחר: שפה, חשבון, צורות, ושוב מההתחלה. 10 שאלות בתרגול עם הסברים. ביום האחרון מבחן לדוגמה בלי שעון.</p></div>
+    <div><b>שבוע 2: חיזוק וזמן</b><p class="small" style="margin-top:6px">מתחילים כל יום ב־5 שאלות מהנושא החלש ביותר (לפי "ההתקדמות שלי"), ואז 10 שאלות מעורבות. פעמיים בשבוע מבחן לדוגמה עם שעון.</p></div>
+   </div>
+  </section>
+  <section class="card"><h3>לפני המבחן</h3>
+   <ul><li>ערב לפני: בלי תרגול. משחק, ארוחת ערב רגועה ושינה טובה.</li>
+   <li>בבוקר: ארוחת בוקר, ובקבוק מים בתיק.</li>
+   <li>להוריד לחץ: "המבחן בודק איך אתה חושב. מותר לא לדעת הכול, ואף אחד לא יודע הכול."</li></ul>
+  </section>
+  </div>`;
+}
+
+/* ---------- boot ---------- */
+document.getElementById('brandOwl').innerHTML=owlSvg('');
+updateStars();
+(function(){const h=(location.hash||'').slice(1);go(VIEWS[h]?h:'home')})();
+</script>
+
+</body>
+
+</html>
