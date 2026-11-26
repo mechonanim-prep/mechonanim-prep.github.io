@@ -159,6 +159,8 @@ select{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--l
 .sbox.q{border-style:dashed;border-color:var(--blue);color:var(--blue)}
 .sarr{color:var(--muted);font-size:20px}
 .eq{font-family:var(--display);font-size:32px;text-align:center;letter-spacing:.04em}
+.sym{width:1.15em;height:1.15em;display:inline-block;vertical-align:-0.18em}
+.eqs{display:flex;flex-direction:column;gap:6px;align-items:center}
 .qm{display:inline-block;min-width:46px;border:2px dashed var(--blue);border-radius:10px;color:var(--blue);padding:0 8px}
 .matrix{display:grid;grid-template-columns:repeat(3,auto);gap:8px;justify-content:center}
 .matrix > div{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:4px;display:grid;place-items:center;width:92px;height:92px}
@@ -284,7 +286,7 @@ function icon(name){
 }
 
 /* ---------- taxonomy ---------- */
-const AREAS={read:{n:'הבנת הנקרא',sub:'סיפורים וקטעי מידע'},math:{n:'בעיות מילוליות',sub:'כולל כפל וחילוק'},extra:{n:'העשרה',sub:'חשיבה לשלב ב׳'}};
+const AREAS={read:{n:'הבנת הנקרא',sub:'סיפורים וקטעי מידע'},math:{n:'בעיות מילוליות',sub:'כפל, סדרות ומשוואות'},extra:{n:'העשרה',sub:'חשיבה לשלב ב׳'}};
 const LEGACY={lang:'שפה',shape:'צורות'};
 const TYPES={
   rdetail:{n:'איתור מידע בקטע',a:'read',i:'התשובה כתובה בקטע. חזרו לקטע ומצאו את המשפט.'},
@@ -294,12 +296,13 @@ const TYPES={
   shop:{n:'קנייה, כסף ועודף',a:'math',i:'קראו את הבעיה עד הסוף. מה בדיוק שואלים?'},
   mult:{n:'כפל וחילוק בסיפור',a:'math',i:'יש קבוצות שוות? אפשר לחבר שוב ושוב, או להשתמש בכפל.'},
   story:{n:'בעיות חשיבה',a:'math',i:'קראו לאט. כדאי לצייר את מה שמתואר בבעיה.'},
+  seq:{n:'סדרות מספרים',a:'math',i:'קוראים מימין לשמאל. מצאו את החוקיות: כמה מוסיפים או מורידים בכל פעם?'},
+  symeq:{n:'משוואות עם צורות',a:'math',i:'כל צורה מסמנת מספר. צורות זהות מסמנות אותו מספר.'},
   analog:{n:'אנלוגיות',a:'extra',i:'הקשר בין שתי המילים הראשונות זהה לקשר בין המילה השלישית לתשובה.'},
   odd:{n:'מילה יוצאת דופן',a:'extra',i:'שלוש מילים שייכות לאותה קבוצה. מצאו את המילה שלא שייכת.'},
   vocab:{n:'משמעות מילים',a:'extra',i:'בחרו את התשובה המתאימה ביותר.'},
   compl:{n:'השלמת משפטים',a:'extra',i:'בחרו את המילה שמשלימה את המשפט בצורה הכי הגיונית.'},
   logic:{n:'היגיון מילולי',a:'extra',i:'קראו בעיון וחשבו לאט.'},
-  seq:{n:'סדרות מספרים',a:'extra',i:'קוראים מימין לשמאל. מצאו את החוקיות.'},
   num:{n:'חשיבה מספרית',a:'extra',i:'חשבו ובחרו את התשובה הנכונה.'},
   mat:{n:'מטריצות צורות',a:'extra',i:'מצאו את החוקיות בשורות ובטורים, ובחרו מה חסר.'},
   srs:{n:'סדרות צורות',a:'extra',i:'קוראים מימין לשמאל. מה מגיע במקום סימן השאלה?'},
@@ -529,7 +532,7 @@ function genSeq(){
   else if(k===3){const s=pick([1,2,3,5]);t=[s,s*2,s*4,s*8];ans=s*16;e=`כל מספר הוא פי 2 מהקודם, כלומר המספר ועוד עצמו: <span dir="ltr">${t[3]} + ${t[3]} = ${ans}</span>.`;ex=[t[3]+t[2],ans+2,ans-2,t[3]+s]}
   else if(k===4){const a=rint(3,5),b=rint(1,a-1),s=rint(2,12);t=[s,s+a,s+a-b,s+2*a-b,s+2*a-2*b];ans=s+3*a-2*b;e=`לסירוגין: מוסיפים ${a}, אחר כך מורידים ${b}, וחוזר חלילה. אחרי ${t[4]} מוסיפים ${a}.`;ex=[t[4]-b,ans+1,ans-1,ans+b]}
   else {const s=rint(1,6);t=[s,10,s+1,20,s+2,30];ans=s+3;e=`יש כאן שתי סדרות שמתחלפות: ${s}, ${s+1}, ${s+2}… וגם 10, 20, 30. עכשיו תורה של הסדרה הראשונה: ${ans}.`;ex=[40,s+4,31,s+2]}
-  return Object.assign({type:'seq',area:'extra',q:'איזה מספר מתאים במקום סימן השאלה?',fig:seqFig(t),e},numQ(ans,ex));
+  return Object.assign({type:'seq',area:'math',q:'איזה מספר מתאים במקום סימן השאלה?',fig:seqFig(t),e},numQ(ans,ex));
 }
 function genMissing(){
   const k=rnd(3);let s,ans,e,ex;
@@ -654,6 +657,33 @@ function genCompare(){
   return Object.assign({type:'story',area:'math',q,e},numQ(ans,ex,String,1));
 }
 
+/* ---------- generator: equations with shapes (2 + ■ = 12, ▲ + ▲ = 12) ---------- */
+const SY={
+  tri:{n:'המשולש',s:'<svg class="sym" viewBox="0 0 30 30" role="img" aria-label="משולש"><polygon points="15,3 28,26 2,26" fill="var(--c2)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>'},
+  sq:{n:'הריבוע',s:'<svg class="sym" viewBox="0 0 30 30" role="img" aria-label="ריבוע"><rect x="4" y="4" width="22" height="22" rx="2" fill="var(--c1)" stroke="var(--ink)" stroke-width="2"/></svg>'},
+  ci:{n:'העיגול',s:'<svg class="sym" viewBox="0 0 30 30" role="img" aria-label="עיגול"><circle cx="15" cy="15" r="12" fill="var(--c3)" stroke="var(--ink)" stroke-width="2"/></svg>'}
+};
+const L=s=>`<span dir="ltr">${s}</span>`;
+function genSymEq(){
+  const [A,B]=shuffle(['tri','sq','ci']).slice(0,2),a=SY[A].s,b=SY[B].s,an=SY[A].n,bn=SY[B].n,v=rnd(7);
+  let lines,ans,e,ex,q=`כמה שווה ${an} ${a}?`;
+  if(v===0){const p=rint(2,10),k=rint(2,12);ans=k;lines=[`${p} + ${a} = ${p+k}`];
+    e=`כמה צריך להוסיף ל־${p} כדי להגיע ל־${p+k}? ${L(`${p+k} − ${p} = ${k}`)}. לכן ${an} שווה ${k}. בדיקה: ${L(`${p} + ${k} = ${p+k}`)}.`;ex=[p+k,2*p+k,k+1,k-1]}
+  else if(v===1){const k=rint(3,15),p=rint(2,9);ans=k+p;lines=[`${a} − ${p} = ${k}`];
+    e=`מ${an} הורידו ${p} ונשאר ${k}. כדי לחזור אחורה מחברים: ${L(`${k} + ${p} = ${ans}`)}.`;ex=[k-p,k,ans+1,ans-1]}
+  else if(v===2){const k=rint(2,10);ans=k;lines=[`${a} + ${a} = ${2*k}`];
+    e=`${an} ועוד ${an} שווים ${2*k}. מחפשים מספר שאם מוסיפים לו את עצמו מקבלים ${2*k}: ${L(`${k} + ${k} = ${2*k}`)}. לכן ${an} שווה ${k}.`;ex=[2*k,k+2,k-1,2*k-2]}
+  else if(v===3){const k=rint(2,6);ans=k;lines=[`${a} + ${a} + ${a} = ${3*k}`];
+    e=`שלוש פעמים אותו מספר שווה ${3*k}: ${L(`${k} + ${k} + ${k} = ${3*k}`)}. לכן ${an} שווה ${k}.`;ex=[3*k,k+1,k-1,3*k-3]}
+  else if(v===4){const k=rint(2,8),m=rint(1,8);ans=m;q=`כמה שווה ${bn} ${b}?`;lines=[`${a} + ${a} = ${2*k}`,`${a} + ${b} = ${k+m}`];
+    e=`מהשורה הראשונה: ${an} שווה ${k}, כי ${L(`${k} + ${k} = ${2*k}`)}. בשורה השנייה שמים ${k} במקום ${an}: ${L(`${k} + ${b} = ${k+m}`)}, ולכן ${bn} שווה ${m}.`;ex=[k,k+m,2*k,m+1]}
+  else if(v===5){const k=rint(2,9),p=rint(1,9);ans=k+p;q=`כמה זה ${L(`${a} + ${p}`)}?`;lines=[`${a} + ${a} = ${2*k}`];
+    e=`${an} שווה ${k}, כי ${L(`${k} + ${k} = ${2*k}`)}. לכן ${L(`${k} + ${p} = ${ans}`)}.`;ex=[2*k+p,k,2*k,ans+1]}
+  else{const k=rint(2,8),p=rint(1,6);ans=k;lines=[`${a} + ${a} + ${p} = ${2*k+p}`];
+    e=`קודם מורידים את ה־${p}: ${L(`${2*k+p} − ${p} = ${2*k}`)}. עכשיו ${an} ועוד ${an} שווים ${2*k}, ולכן ${an} שווה ${k}.`;ex=[2*k,k+p,k+1,2*k+p]}
+  return Object.assign({type:'symeq',area:'math',q,fig:`<div class="eqs">${lines.map(l=>`<div class="eq" dir="ltr">${l}</div>`).join('')}</div>`,e},numQ(ans,ex));
+}
+
 /* ---------- building question sets ---------- */
 function fromStatic(it,area){
   const [type,q,opts,a,e,xx]=it,order=xx.keep?opts.map((_,i)=>i):shuffle(opts.map((_,i)=>i));
@@ -671,14 +701,14 @@ function pickStatic(bank,filter,n,area){
   const items=shuffle(bank.filter(filter)).sort((u,w)=>(store.seen[u[5].id]||0)-(store.seen[w[5].id]||0));
   return items.slice(0,n).map(it=>fromStatic(it,area));
 }
-const GEN={seq:genSeq,num:genMissing,shop:genGrocery,mult:()=>pick([genGroups,genShare])(),story:genCompare,mat:genMatrix,srs:()=>pick([genRotation,genGrow])(),oddv:genOdd};
+const GEN={seq:genSeq,symeq:genSymEq,num:genMissing,shop:genGrocery,mult:()=>pick([genGroups,genShare])(),story:genCompare,mat:genMatrix,srs:()=>pick([genRotation,genGrow])(),oddv:genOdd};
 function gens(types,n){const out=[];for(let i=0;i<n;i++)out.push(GEN[types[i%types.length]]());return out}
 function byOrder(qs){return qs.sort((u,w)=>TYPE_ORDER.indexOf(u.type)-TYPE_ORDER.indexOf(w.type))}
 function areaSet(area,type,n,exam){
   if(area==='read')return type?readingByType(type,n):readingSet(n); /* without a type, n = number of passages */
   if(area==='math'){
-    const st=pickStatic(MATH,it=>!type||it[0]===type,Math.round(n/2),'math');
-    const g=gens(type?[type]:shuffle(['shop','mult','mult','story']),n-st.length);
+    const st=pickStatic(MATH,it=>!type||it[0]===type,Math.round(n*(type?.5:.4)),'math');
+    const g=gens(type?[type]:shuffle(['seq','symeq','shop','mult','seq','symeq','mult','story']),n-st.length);
     const all=shuffle(st.concat(g));return exam?byOrder(all):all;
   }
   if(type){
@@ -687,7 +717,7 @@ function areaSet(area,type,n,exam){
     return pickStatic(EXTRA,it=>it[0]===type,n,'extra');
   }
   const st=pickStatic(EXTRA,()=>true,Math.round(n/2),'extra');
-  return shuffle(st.concat(gens(shuffle(['seq','num','mat','srs','oddv']),n-st.length)));
+  return shuffle(st.concat(gens(shuffle(['num','mat','srs','oddv']),n-st.length)));
 }
 function practiceSet(area,type,n){
   if(area!=='mix')return areaSet(area,type,n,false);
@@ -757,14 +787,14 @@ function saveName(){const v=document.getElementById('nameIn').value.trim();if(v)
 
 /* ---------- practice setup ---------- */
 function viewPractice(){
-  const areas=[['read','הבנת הנקרא','סיפורים וקטעי מידע'],['math','בעיות מילוליות','כולל כפל וחילוק'],['mix','מעורב','קריאה וחשבון'],['extra','העשרה','חשיבה לשלב ב׳']];
+  const areas=[['read','הבנת הנקרא','סיפורים וקטעי מידע'],['math','בעיות מילוליות','כפל, סדרות ומשוואות'],['mix','מעורב','קריאה וחשבון'],['extra','העשרה','חשיבה לשלב ב׳']];
   const types=setup.area==='mix'?[]:TYPE_ORDER.filter(t=>TYPES[t].a===setup.area);
   const byPassage=setup.area==='read'&&!setup.type;
   V.innerHTML=`<div class="stack">
    <div><h2>תרגול עם הסברים</h2><p class="muted">אחרי כל תשובה מופיע הסבר. כל תשובה נכונה שווה כוכב.</p></div>
    <div class="card stack">
     <div><div class="label">במה מתאמנים?</div><div class="choice">${areas.map(([k,n,s])=>`<button class="${setup.area===k?'on':''}" onclick="setup.area='${k}';setup.type=null;viewPractice()"><b>${n}</b><span>${s}</span></button>`).join('')}</div></div>
-    ${setup.area==='extra'?'<p class="note">שאלות כאלה (אנלוגיות, סדרות, צורות) אופייניות יותר לשלב ב׳. לשלב א׳ כדאי להתמקד בהבנת הנקרא ובבעיות מילוליות.</p>':''}
+    ${setup.area==='extra'?'<p class="note">שאלות כאלה (אנלוגיות, מילה יוצאת דופן, צורות) אופייניות יותר לשלב ב׳. לשלב א׳ כדאי להתמקד בהבנת הנקרא ובבעיות מילוליות.</p>':''}
     ${types.length?`<div><div class="label">איזה סוג שאלות?</div><div class="chips"><button class="${!setup.type?'on':''}" onclick="setup.type=null;viewPractice()">${setup.area==='read'?'קטע שלם':'הכול'}</button>${types.map(t=>`<button class="${setup.type===t?'on':''}" onclick="setup.type='${t}';viewPractice()">${TYPES[t].n}</button>`).join('')}</div></div>`:''}
     ${byPassage
       ?`<div><div class="label">כמה קטעים?</div><div class="chips">${[[1,'קטע אחד (8 שאלות)'],[2,'שני קטעים (16 שאלות)']].map(([n,t])=>`<button class="${setup.pn===n?'on':''}" onclick="setup.pn=${n};viewPractice()">${t}</button>`).join('')}</div></div>`
@@ -810,7 +840,7 @@ function finishPractice(early){
 /* ---------- exam ---------- */
 const EXAM_N={read:2,math:16};
 function viewExam(){
-  const parts=[['read','הבנת הנקרא','שני קטעים (סיפור וקטע מידע), ו־8 שאלות על כל קטע'],['math','בעיות מילוליות','16 בעיות: קנייה ועודף, כפל וחילוק, ובעיות חשיבה']];
+  const parts=[['read','הבנת הנקרא','שני קטעים (סיפור וקטע מידע), ו־8 שאלות על כל קטע'],['math','בעיות מילוליות','16 שאלות: בעיות מילוליות (קנייה, כפל וחילוק), סדרות ומשוואות עם צורות']];
   const any=()=>exSetup.read||exSetup.math;
   V.innerHTML=`<div class="stack">
    <div><h2>מבחן לדוגמה</h2><p class="muted">כמו במבחן: אין הסברים בזמן המבחן, אפשר לדלג ולחזור לשאלות, ובסוף רואים ציון והסבר לכל טעות.</p></div>
@@ -964,8 +994,8 @@ function viewTips(){
   <section class="card"><h3>מה יש במבחן שלב א׳</h3>
    <p>מבחן איתור ראשוני שכל תלמידי כיתה ב׳ עושים בבית הספר, בכיתה, בעיפרון ונייר. השאלות אמריקאיות, עם ארבע תשובות ותשובה נכונה אחת. יש בו שני חלקים:</p>
    <ul><li><b>שפה:</b> שני קטעים, בדרך כלל סיפור וקטע מידע, ושאלות הבנה על כל קטע.</li>
-   <li><b>חשבון:</b> בעיות מילוליות: קנייה ועודף, השוואה ("יותר מ", "פחות מ"), וגם כפל וחילוק פשוטים בתוך סיפור (קבוצות שוות, חלוקה שווה בשווה).</li></ul>
-   <p>תלמידים שמגיעים לציון גבוה מוזמנים לשלב ב׳, מבחן מעמיק יותר במרכז בחינה. אנלוגיות, סדרות וצורות אופייניות יותר לשלב ב׳, ולכן הן נמצאות באתר באזור נפרד בשם "העשרה".</p>
+   <li><b>חשבון:</b> בעיות מילוליות: קנייה ועודף, השוואה ("יותר מ", "פחות מ"), וגם כפל וחילוק פשוטים בתוך סיפור (קבוצות שוות, חלוקה שווה בשווה). נוסף על כך: סדרות מספרים ומשוואות שבהן צורה מסמנת מספר (למשל <span dir="ltr">2 + ■ = 12</span> או <span dir="ltr">▲ + ▲ = 12</span>).</li></ul>
+   <p>תלמידים שמגיעים לציון גבוה מוזמנים לשלב ב׳, מבחן מעמיק יותר במרכז בחינה. אנלוגיות וצורות אופייניות יותר לשלב ב׳, ולכן הן נמצאות באתר באזור נפרד בשם "העשרה".</p>
    <p class="note">האתר בנוי לפי המבנה המוכר של שלב א׳. את הפרטים המדויקים לתשפ״ז (תאריך, משך כל חלק ומספר השאלות) כדאי לוודא מול המחנכת או היועצת. השאלות באתר הן שאלות תרגול שנכתבו בסגנון המבחן. הן לא שאלות רשמיות של משרד החינוך.</p>
    <p>שאלות לדוגמה רשמיות של משרד החינוך: <a href="https://meyda.education.gov.il/files/gifted/sinun_b-c_example_heb.pdf" target="_blank" rel="noopener">קובץ שאלות לדוגמה (PDF)</a>. מומלץ לעבור עליהן יחד לפחות פעם אחת.</p>
   </section>
@@ -987,7 +1017,10 @@ function viewTips(){
    <li><b>מציירים:</b> עיגולים לתפוחים, מלבנים לשקיות. ציור פותר חצי מהבעיות.</li>
    <li><b>קבוצות שוות הן כפל:</b> "בכל שקית 5, ויש 3 שקיות" זה 5 + 5 + 5, או 3 × 5. חלוקה שווה בשווה היא חילוק. אם עדיין אין לו את לוח הכפל, מספיק לחבר שוב ושוב.</li>
    <li><b>בעיות של שני שלבים:</b> קודם מוצאים מה חסר (כמה יש לחבר), ורק אז עונים על השאלה (כמה יש לשניהם).</li>
-   <li><b>בודקים בסוף:</b> האם התשובה הגיונית? אם עודף יוצא גדול מהשטר, משהו לא בסדר.</li></ul>
+   <li><b>בודקים בסוף:</b> האם התשובה הגיונית? אם עודף יוצא גדול מהשטר, משהו לא בסדר.</li>
+   <li><b>סדרות:</b> כותבים מעל כל שני מספרים כמה הוסיפו או הורידו. אם ההפרש לא קבוע, בודקים אם הוא גדל (1, 2, 3...) או מתחלף.</li>
+   <li><b>משוואות עם צורות:</b> צורה היא מספר שמסתתר. <span dir="ltr">2 + ■ = 12</span> שואל "כמה צריך להוסיף ל־2 כדי להגיע ל־12?". <span dir="ltr">▲ + ▲ = 12</span> שואל "איזה מספר ועוד עצמו שווה 12?". תמיד בודקים: מציבים את התשובה במקום הצורה ומחשבים.</li>
+   <li><b>כמה שורות של משוואות:</b> פותרים קודם את השורה שיש בה רק צורה אחת, ומשתמשים בתשובה בשורה הבאה.</li></ul>
   </section>
   <section class="card"><h3>איך לתרגל</h3>
    <ul><li><b>קצר וקבוע:</b> 15 עד 20 דקות ביום. זה עדיף על שעתיים פעם בשבוע. ילד בכיתה ב׳ מתעייף מהר.</li>
